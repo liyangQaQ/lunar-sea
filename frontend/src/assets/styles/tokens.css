@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+
+  /* surfaces — neutral, bright, flat (JetBrains New UI Light inspired) */
+  --ink-950: #f6f7f9;
+  --ink-900: #ffffff;
+  --ink-800: #e8ecf1;
+  --surface: #ffffff;
+  --surface-hover: #f2f4f8;
+
+  /* text */
+  --paper: #1e1f22;
+  --paper-bright: #0f1115;
+  --paper-soft: #3b4048;
+  --paper-muted: #5c6270;
+  --paper-faint: #6a7180;
+
+  /* borders */
+  --line: #e3e6eb;
+  --line-strong: #c9d0da;
+
+  /* accents */
+  --accent: #2c69e8;
+  --accent-bright: #2c69e8;
+  --accent-deep: #1f52bf;
+  --accent-soft: #eef4ff;
+  --accent-tint: #d6e2ff;
+  --gold: #c98c12;
+  --warning: #9a5c00;
+  --warning-soft: #fff6e5;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-tint: #fbd5d1;
+  --success: #067647;
+  --success-soft: #ecfdf3;
+  --success-tint: #c9efd9;
+
+  /* type */
+  --font-display: 'Inter Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-latin: 'Inter Variable', 'Noto Sans SC Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Cascadia Code', Consolas, monospace;
+  --font-reading-serif: 'Noto Serif SC Variable', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-reading-sans: 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 3.2vw, 40px);
+  --header-height: 64px;
+  --section-gap: clamp(64px, 7vw, 100px);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-mid: 220ms;
+  --duration-slow: 360ms;
+
+  /* radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  /* elevation */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.08);
+  --shadow-poster: 0 10px 28px rgba(16, 24, 40, 0.14);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-height: 56px;
+    --section-gap: 56px;
+  }
+}

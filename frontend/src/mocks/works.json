@@ -1,0 +1,900 @@
+[
+  {
+    "id": 1,
+    "slug": "letters-from-the-tide",
+    "type": "movie",
+    "typeLabel": "电影",
+    "title": "潮汐来信",
+    "originalTitle": "Letters from the Tide",
+    "tagline": "海把没说完的话，还给了岸。",
+    "summary": "灯塔看守人的女儿在退潮后的礁石间捡到一封没有邮戳的信。信里写着一个尚未发生的夏天，而落款，是她自己。",
+    "coverUrl": "/posters/letters-from-the-tide.svg",
+    "releaseYear": 2025,
+    "status": "completed",
+    "statusLabel": "已上映",
+    "rating": 8.7,
+    "ratingCount": 126480,
+    "creator": "林知夏",
+    "region": "中国大陆",
+    "featured": true,
+    "genres": [
+      {
+        "slug": "drama",
+        "name": "剧情"
+      },
+      {
+        "slug": "romance",
+        "name": "爱情"
+      }
+    ],
+    "metadata": {
+      "runtimeMinutes": 118,
+      "director": "林知夏",
+      "cast": "周青 / 陈野 / 许照",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-12-18T10:00:00Z"
+  },
+  {
+    "id": 2,
+    "slug": "far-side-of-the-moon",
+    "type": "movie",
+    "typeLabel": "电影",
+    "title": "月球背面没有海",
+    "originalTitle": "No Sea on the Far Side",
+    "tagline": "人类第一次抵达那里，发现寂静也有重量。",
+    "summary": "月背观测站失联七十二小时后，唯一返回的宇航员坚持说，她在环形山深处看见了一片海。没有人相信她，除了负责审问她的心理医生。",
+    "coverUrl": "/posters/far-side-of-the-moon.svg",
+    "releaseYear": 2024,
+    "status": "completed",
+    "statusLabel": "已上映",
+    "rating": 9.1,
+    "ratingCount": 218930,
+    "creator": "宋岚",
+    "region": "中国大陆",
+    "featured": true,
+    "genres": [
+      {
+        "slug": "scifi",
+        "name": "科幻"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "runtimeMinutes": 132,
+      "director": "宋岚",
+      "cast": "顾南 / 闻笛 / 李砚秋",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-12-02T08:00:00Z"
+  },
+  {
+    "id": 3,
+    "slug": "neon-ferry",
+    "type": "movie",
+    "typeLabel": "电影",
+    "title": "霓虹渡口",
+    "originalTitle": "Neon Ferry",
+    "tagline": "末班渡轮从不靠岸，除非有人愿意留下名字。",
+    "summary": "一名替人顶罪的码头会计，在夜班渡轮上遇见了他本该指认的嫌疑人。江面只有一盏霓虹灯亮着，而船正在驶向地图上不存在的地方。",
+    "coverUrl": "/posters/neon-ferry.svg",
+    "releaseYear": 2023,
+    "status": "completed",
+    "statusLabel": "已上映",
+    "rating": 8.4,
+    "ratingCount": 97320,
+    "creator": "陈渡",
+    "region": "中国香港",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "crime",
+        "name": "犯罪"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "runtimeMinutes": 106,
+      "director": "陈渡",
+      "cast": "梁栩 / 袁野 / 赵曼",
+      "language": "粤语 / 汉语普通话"
+    },
+    "createdAt": "2026-09-14T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "slug": "daylight-on-fire",
+    "type": "movie",
+    "typeLabel": "电影",
+    "title": "白昼失火",
+    "originalTitle": "Daylight on Fire",
+    "tagline": "有些告别，要用一整个夏天来预习。",
+    "summary": "小城电影院即将拆除，放映员和最后一排的常客决定连映三十天。银幕上的故事尚未结束，现实里的火已经烧到了门口。",
+    "coverUrl": "/posters/daylight-on-fire.svg",
+    "releaseYear": 2022,
+    "status": "completed",
+    "statusLabel": "已上映",
+    "rating": 8,
+    "ratingCount": 64210,
+    "creator": "许眠",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "romance",
+        "name": "爱情"
+      },
+      {
+        "slug": "drama",
+        "name": "剧情"
+      }
+    ],
+    "metadata": {
+      "runtimeMinutes": 101,
+      "director": "许眠",
+      "cast": "沈听 / 罗一舟 / 白露",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-08-16T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "slug": "pier-number-seven",
+    "type": "movie",
+    "typeLabel": "电影",
+    "title": "第七码头",
+    "originalTitle": "Pier No. 7",
+    "tagline": "潮水退去之前，没有人能离开七号码头。",
+    "summary": "台风夜，七号码头发现一具被潮水送回的女尸，她口袋里装着码头每个人明天的行程。刑警必须在下次涨潮前，找出谁在替大海安排顺序。",
+    "coverUrl": "/posters/pier-number-seven.svg",
+    "releaseYear": 2026,
+    "status": "completed",
+    "statusLabel": "已上映",
+    "rating": 8.2,
+    "ratingCount": 31560,
+    "creator": "周既白",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      },
+      {
+        "slug": "thriller",
+        "name": "惊悚"
+      }
+    ],
+    "metadata": {
+      "runtimeMinutes": 114,
+      "director": "周既白",
+      "cast": "陆川 / 林雾 / 陈拾",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-12-16T11:00:00Z"
+  },
+  {
+    "id": 6,
+    "slug": "evening-wind-repair-shop",
+    "type": "movie",
+    "typeLabel": "电影",
+    "title": "晚风修理铺",
+    "originalTitle": "The Evening Wind Repair Shop",
+    "tagline": "修不好的是时间，修得好的是明天。",
+    "summary": "巷口那家只在天黑后开门的修理铺，不修电器，只修被风吹坏的东西：一把伞、一段关系、一句没说出口的对不起。今晚来的客人，是一阵想留下来的晚风。",
+    "coverUrl": "/posters/evening-wind-repair-shop.svg",
+    "releaseYear": 2024,
+    "status": "completed",
+    "statusLabel": "已上映",
+    "rating": 8.6,
+    "ratingCount": 82740,
+    "creator": "沈木",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "family",
+        "name": "家庭"
+      },
+      {
+        "slug": "healing",
+        "name": "治愈"
+      }
+    ],
+    "metadata": {
+      "runtimeMinutes": 96,
+      "director": "沈木",
+      "cast": "何岸 / 宋知意 / 麦穗",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-10-22T09:00:00Z"
+  },
+  {
+    "id": 7,
+    "slug": "when-the-mountains-fall-silent",
+    "type": "novel",
+    "typeLabel": "小说",
+    "title": "群山沉默时",
+    "originalTitle": "When the Mountains Fall Silent",
+    "tagline": "山里的人从不谈论消失，他们只说，去了更深的地方。",
+    "summary": "地质队进山勘测的第三个月，一个队员在没有信号的村子里收到了自己三天后才会寄出的信。这里的山会替人记住秘密，也会在某个雨夜，把秘密全部还回来。",
+    "coverUrl": "/posters/when-the-mountains-fall-silent.svg",
+    "releaseYear": 2025,
+    "status": "ongoing",
+    "statusLabel": "连载中",
+    "rating": 9.2,
+    "ratingCount": 45820,
+    "creator": "沈砚",
+    "region": "中国大陆",
+    "featured": true,
+    "genres": [
+      {
+        "slug": "literary",
+        "name": "文学"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "wordCount": "28.4 万字",
+      "chapters": 86,
+      "serialization": "连载中",
+      "publisher": "潮汐文艺"
+    },
+    "createdAt": "2026-11-10T08:00:00Z"
+  },
+  {
+    "id": 8,
+    "slug": "drying-the-stars",
+    "type": "novel",
+    "typeLabel": "小说",
+    "title": "把星星晒干",
+    "originalTitle": "Drying the Stars",
+    "tagline": "如果今晚没有月亮，就自己点一盏。",
+    "summary": "三十六个写给夜晚的短篇：失眠的人、晚归的猫、便利店最后一碗关东煮，以及那些被生活轻轻擦亮的小事。读完不会立刻变好，但会想再给自己泡一杯热茶。",
+    "coverUrl": "/posters/drying-the-stars.svg",
+    "releaseYear": 2024,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.8,
+    "ratingCount": 52040,
+    "creator": "苏枕月",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "essay",
+        "name": "散文"
+      },
+      {
+        "slug": "healing",
+        "name": "治愈"
+      }
+    ],
+    "metadata": {
+      "wordCount": "12.6 万字",
+      "chapters": 36,
+      "serialization": "已完结",
+      "publisher": "月海出版"
+    },
+    "createdAt": "2026-09-28T08:00:00Z"
+  },
+  {
+    "id": 9,
+    "slug": "snow-in-the-south",
+    "type": "novel",
+    "typeLabel": "小说",
+    "title": "南方有雪",
+    "originalTitle": "Snow in the South",
+    "tagline": "她等的那场雪，下了整整十年。",
+    "summary": "小镇年年预报下雪，年年落空。一个在南方长大的女孩，把每个没下雪的冬天都记在本子上，直到某天，她收到一张从北方寄来的车票和一句：今年换我来等。",
+    "coverUrl": "/posters/snow-in-the-south.svg",
+    "releaseYear": 2023,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.5,
+    "ratingCount": 39860,
+    "creator": "何未",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "romance",
+        "name": "爱情"
+      },
+      {
+        "slug": "growth",
+        "name": "成长"
+      }
+    ],
+    "metadata": {
+      "wordCount": "21.2 万字",
+      "chapters": 58,
+      "serialization": "已完结",
+      "publisher": "春山书房"
+    },
+    "createdAt": "2026-07-11T08:00:00Z"
+  },
+  {
+    "id": 10,
+    "slug": "after-the-whale-falls",
+    "type": "novel",
+    "typeLabel": "小说",
+    "title": "鲸落之后",
+    "originalTitle": "After the Whale Falls",
+    "tagline": "一具鲸落，养活深海一百年；一个秘密，能吗？",
+    "summary": "深海科考站收到一段来自海沟底部的歌声，频率与二十年前失踪的科考船完全一致。当众人下潜调查，他们发现鲸骨上刻着一行尚未发生的历史。",
+    "coverUrl": "/posters/after-the-whale-falls.svg",
+    "releaseYear": 2026,
+    "status": "ongoing",
+    "statusLabel": "连载中",
+    "rating": 9,
+    "ratingCount": 61270,
+    "creator": "陆沉舟",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "scifi",
+        "name": "科幻"
+      },
+      {
+        "slug": "literary",
+        "name": "文学"
+      }
+    ],
+    "metadata": {
+      "wordCount": "34.8 万字",
+      "chapters": 112,
+      "serialization": "连载中",
+      "publisher": "深蓝文库"
+    },
+    "createdAt": "2026-11-24T09:00:00Z"
+  },
+  {
+    "id": 11,
+    "slug": "night-walks-in-changan",
+    "type": "novel",
+    "typeLabel": "小说",
+    "title": "长安夜行录",
+    "originalTitle": "Night Walks in Chang'an",
+    "tagline": "长安的夜，比白日更长。",
+    "summary": "大理寺最不起眼的夜巡书吏，专记那些白天不会发生的案子：灯市里失踪的影子、朱雀街上逆行的更漏、以及每逢月圆便多出来的一座坊。十二桩夜案，拼出一座城不敢醒来的理由。",
+    "coverUrl": "/posters/night-walks-in-changan.svg",
+    "releaseYear": 2022,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.9,
+    "ratingCount": 78450,
+    "creator": "白露未晞",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "historical",
+        "name": "古装"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "wordCount": "52.6 万字",
+      "chapters": 148,
+      "serialization": "已完结",
+      "publisher": "朱雀文化"
+    },
+    "createdAt": "2026-06-20T08:00:00Z"
+  },
+  {
+    "id": 12,
+    "slug": "archipelago-on-wednesday",
+    "type": "novel",
+    "typeLabel": "小说",
+    "title": "星期三的群岛",
+    "originalTitle": "The Archipelago on Wednesday",
+    "tagline": "每个星期三，海会多出一座岛。",
+    "summary": "海岛邮差发现，每逢星期三，地图上就会多出一座只存在一天的岛。他决定在日落前登岛，把一封迟到了二十年的信，交给岛上唯一的那户人家。",
+    "coverUrl": "/posters/archipelago-on-wednesday.svg",
+    "releaseYear": 2025,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.6,
+    "ratingCount": 33740,
+    "creator": "林见鹿",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "fantasy",
+        "name": "奇幻"
+      },
+      {
+        "slug": "healing",
+        "name": "治愈"
+      }
+    ],
+    "metadata": {
+      "wordCount": "17.4 万字",
+      "chapters": 42,
+      "serialization": "已完结",
+      "publisher": "潮汐文艺"
+    },
+    "createdAt": "2026-05-30T08:00:00Z"
+  },
+  {
+    "id": 13,
+    "slug": "train-of-starlight",
+    "type": "anime",
+    "typeLabel": "番剧",
+    "title": "星轨列车",
+    "originalTitle": "Train of Starlight",
+    "tagline": "末班列车，开往还没被写进星图的明天。",
+    "summary": "少女乘务员在一趟只有十二站的夜行列车上，遇见了来自不同年份的乘客。每一次靠站，都有人带着遗憾下车，也有人在陌生的站台重新出发。",
+    "coverUrl": "/posters/train-of-starlight.svg",
+    "releaseYear": 2026,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 9.3,
+    "ratingCount": 156720,
+    "creator": "顾川",
+    "region": "日本",
+    "featured": true,
+    "genres": [
+      {
+        "slug": "scifi",
+        "name": "科幻"
+      },
+      {
+        "slug": "adventure",
+        "name": "冒险"
+      }
+    ],
+    "metadata": {
+      "episodes": 12,
+      "studio": "拾光映画",
+      "season": "2026 冬",
+      "director": "顾川",
+      "voiceCast": "花守凛 / 夏川遥 / 内海彻"
+    },
+    "createdAt": "2026-12-01T12:00:00Z"
+  },
+  {
+    "id": 14,
+    "slug": "the-fog-ledger",
+    "type": "anime",
+    "typeLabel": "番剧",
+    "title": "雾都灵簿",
+    "originalTitle": "The Fog Ledger",
+    "tagline": "雾散之前，名字不能被念出。",
+    "summary": "雾都的钟楼里有一本会自己添字的灵簿，每添一个名字，城里就有一盏灯熄灭。见习录事必须在雾吞没整座城之前，找到自己的名字为什么也在上面。",
+    "coverUrl": "/posters/the-fog-ledger.svg",
+    "releaseYear": 2025,
+    "status": "ongoing",
+    "statusLabel": "放送中",
+    "rating": 8.9,
+    "ratingCount": 98230,
+    "creator": "叶岚",
+    "region": "日本",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "fantasy",
+        "name": "奇幻"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "episodes": 24,
+      "studio": "雾岛制作",
+      "season": "2025 秋",
+      "director": "叶岚",
+      "voiceCast": "雨宫灯 / 佐仓透 / 小野静"
+    },
+    "createdAt": "2026-12-12T12:00:00Z"
+  },
+  {
+    "id": 15,
+    "slug": "echoes-of-summer",
+    "type": "anime",
+    "typeLabel": "番剧",
+    "title": "夏日回声",
+    "originalTitle": "Echoes of Summer",
+    "tagline": "那年夏天没有说完的话，都变成了回声。",
+    "summary": "海边广播站每晚只播一首点歌。两个即将离开小镇的少年，用匿名留言替彼此点了整个夏天的歌，却谁也没有先说出那句再见。",
+    "coverUrl": "/posters/echoes-of-summer.svg",
+    "releaseYear": 2024,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.7,
+    "ratingCount": 73110,
+    "creator": "佐藤葵",
+    "region": "日本",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "youth",
+        "name": "青春"
+      },
+      {
+        "slug": "healing",
+        "name": "治愈"
+      }
+    ],
+    "metadata": {
+      "episodes": 13,
+      "studio": "青空动画",
+      "season": "2024 夏",
+      "director": "佐藤葵",
+      "voiceCast": "铃木夏 / 高桥悠 / 森野葵"
+    },
+    "createdAt": "2026-10-08T12:00:00Z"
+  },
+  {
+    "id": 16,
+    "slug": "mechanical-heart",
+    "type": "anime",
+    "typeLabel": "番剧",
+    "title": "机械心脏",
+    "originalTitle": "Mechanical Heart",
+    "tagline": "它学会了跳动，然后学会了害怕。",
+    "summary": "退役机师在废料场捡到一颗仍在跳动的机械心脏。军方说那是武器，黑市说那是钥匙，而它只记得一个指令：回某个地方去见某个人。",
+    "coverUrl": "/posters/mechanical-heart.svg",
+    "releaseYear": 2023,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.6,
+    "ratingCount": 102430,
+    "creator": "大河原彻",
+    "region": "日本",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "mecha",
+        "name": "机甲"
+      },
+      {
+        "slug": "scifi",
+        "name": "科幻"
+      }
+    ],
+    "metadata": {
+      "episodes": 24,
+      "studio": "钢蓝工房",
+      "season": "2023 秋",
+      "director": "大河原彻",
+      "voiceCast": "日高三叶 / 桐生隼 / 藤堂真"
+    },
+    "createdAt": "2026-08-02T12:00:00Z"
+  },
+  {
+    "id": 17,
+    "slug": "cat-and-old-bookshop",
+    "type": "anime",
+    "typeLabel": "番剧",
+    "title": "猫与旧书店",
+    "originalTitle": "The Cat and the Old Bookshop",
+    "tagline": "书会等人，猫也是。",
+    "summary": "旧书店的老板去世后，店里只剩下一只不肯离开的三花猫和一本永远翻不到最后一页的账本。新来的临时店员发现，每卖出一本书，账本上就会多出一行猫爪印。",
+    "coverUrl": "/posters/cat-and-old-bookshop.svg",
+    "releaseYear": 2025,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 9,
+    "ratingCount": 61340,
+    "creator": "山田澪",
+    "region": "日本",
+    "featured": true,
+    "genres": [
+      {
+        "slug": "healing",
+        "name": "治愈"
+      },
+      {
+        "slug": "slice-of-life",
+        "name": "日常"
+      }
+    ],
+    "metadata": {
+      "episodes": 12,
+      "studio": "纸页社",
+      "season": "2025 春",
+      "director": "山田澪",
+      "voiceCast": "小林杏 / 中村悠 / 坂本花"
+    },
+    "createdAt": "2026-09-03T12:00:00Z"
+  },
+  {
+    "id": 18,
+    "slug": "under-the-vault-of-heaven",
+    "type": "anime",
+    "typeLabel": "番剧",
+    "title": "天穹之下",
+    "originalTitle": "Under the Vault of Heaven",
+    "tagline": "当天空合拢，谁来为大地留一扇窗？",
+    "summary": "传说中的天穹正在缓慢闭合，生活在其下的人们第一次看见了真正的星空。少年修补匠带着一盏祖传的灯，踏上寻找“第一道裂缝”的旅程。",
+    "coverUrl": "/posters/under-the-vault-of-heaven.svg",
+    "releaseYear": 2024,
+    "status": "ongoing",
+    "statusLabel": "放送中",
+    "rating": 8.4,
+    "ratingCount": 58920,
+    "creator": "新海遥",
+    "region": "日本",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "fantasy",
+        "name": "奇幻"
+      },
+      {
+        "slug": "adventure",
+        "name": "冒险"
+      }
+    ],
+    "metadata": {
+      "episodes": 12,
+      "studio": "天幕剧场",
+      "season": "2024 秋",
+      "director": "新海遥",
+      "voiceCast": "石川凛 / 木村澈 / 长谷川澪"
+    },
+    "createdAt": "2026-12-05T12:00:00Z"
+  },
+  {
+    "id": 25,
+    "slug": "the-tide-clinic",
+    "type": "tv",
+    "typeLabel": "电视剧",
+    "title": "潮汐诊所",
+    "originalTitle": "The Tide Clinic",
+    "tagline": "有些病，要等潮水退了才好。",
+    "summary": "海边小镇唯一一间夜间诊所，只在潮水退去后开门。新来的值班医生发现，每晚来的病人，都带着同一场二十年前的台风留下的旧伤。",
+    "coverUrl": "/posters/the-tide-clinic.svg",
+    "releaseYear": 2026,
+    "status": "ongoing",
+    "statusLabel": "更新中",
+    "rating": 8.9,
+    "ratingCount": 84210,
+    "creator": "温言",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "drama",
+        "name": "剧情"
+      },
+      {
+        "slug": "healing",
+        "name": "治愈"
+      }
+    ],
+    "metadata": {
+      "episodes": 24,
+      "episodeMinutes": 45,
+      "director": "温言",
+      "cast": "周青 / 叶澄 / 宋知意",
+      "network": "星潮卫视",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-12-17T10:00:00Z"
+  },
+  {
+    "id": 26,
+    "slug": "the-seventh-witness",
+    "type": "tv",
+    "typeLabel": "电视剧",
+    "title": "第七个证人",
+    "originalTitle": "The Seventh Witness",
+    "tagline": "六个人说了真话，第七个人说出了真相。",
+    "summary": "一桩十年前的旧案重审，六名证人的证词严丝合缝，唯独档案袋里多出一份从未被传唤的笔录。年轻检察官顺着第七个名字查下去，发现整座城市都在替一个人保守秘密。",
+    "coverUrl": "/posters/the-seventh-witness.svg",
+    "releaseYear": 2025,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 9.1,
+    "ratingCount": 132860,
+    "creator": "纪泊",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "crime",
+        "name": "犯罪"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      },
+      {
+        "slug": "thriller",
+        "name": "惊悚"
+      }
+    ],
+    "metadata": {
+      "episodes": 16,
+      "episodeMinutes": 42,
+      "director": "纪泊",
+      "cast": "顾南 / 林雾 / 陆川",
+      "network": "月海视频",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-11-27T10:00:00Z"
+  },
+  {
+    "id": 27,
+    "slug": "endless-night-in-changan",
+    "type": "tv",
+    "typeLabel": "电视剧",
+    "title": "长安夜未央",
+    "originalTitle": "Endless Night in Chang'an",
+    "tagline": "灯不灭，夜就不会结束。",
+    "summary": "上元灯节前夜，掌灯监发现宫城里的灯总比别处多亮一盏。年轻监事循着那盏灯穿过一百零八坊，也一步步走进一场被灯火藏了十年的旧案。",
+    "coverUrl": "/posters/endless-night-in-changan.svg",
+    "releaseYear": 2024,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.8,
+    "ratingCount": 96420,
+    "creator": "裴照",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "historical",
+        "name": "古装"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "episodes": 36,
+      "episodeMinutes": 45,
+      "director": "裴照",
+      "cast": "陆川 / 白露 / 沈听",
+      "network": "朱雀卫视",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-10-30T10:00:00Z"
+  },
+  {
+    "id": 28,
+    "slug": "half-sugar-days",
+    "type": "tv",
+    "typeLabel": "电视剧",
+    "title": "半糖时光",
+    "originalTitle": "Half-Sugar Days",
+    "tagline": "刚刚好的甜，刚刚好的人。",
+    "summary": "街角咖啡店只做半糖甜品，熟客们却都有一段全糖的心事。新来的甜品师一边研究配方，一边替常客们把那些说不出口的话，悄悄加进今天的菜单里。",
+    "coverUrl": "/posters/half-sugar-days.svg",
+    "releaseYear": 2025,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.5,
+    "ratingCount": 72130,
+    "creator": "许眠",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "romance",
+        "name": "爱情"
+      },
+      {
+        "slug": "comedy",
+        "name": "搞笑"
+      },
+      {
+        "slug": "youth",
+        "name": "青春"
+      }
+    ],
+    "metadata": {
+      "episodes": 24,
+      "episodeMinutes": 38,
+      "director": "许眠",
+      "cast": "沈听 / 罗一舟 / 麦穗",
+      "network": "月海视频",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-09-12T10:00:00Z"
+  },
+  {
+    "id": 29,
+    "slug": "lost-in-star-harbor",
+    "type": "tv",
+    "typeLabel": "电视剧",
+    "title": "星港迷航",
+    "originalTitle": "Lost in Star Harbor",
+    "tagline": "回家的航线，被从星图上抹掉了。",
+    "summary": "远航舰队在返航途中收到一座不存在的星港发来的停靠许可。补给、维修、休整，一切正常得让人不安，直到船员们发现，这里的人都记得一个他们从未抵达过的故乡。",
+    "coverUrl": "/posters/lost-in-star-harbor.svg",
+    "releaseYear": 2026,
+    "status": "ongoing",
+    "statusLabel": "更新中",
+    "rating": 9,
+    "ratingCount": 110240,
+    "creator": "宋岚",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "scifi",
+        "name": "科幻"
+      },
+      {
+        "slug": "adventure",
+        "name": "冒险"
+      },
+      {
+        "slug": "mystery",
+        "name": "悬疑"
+      }
+    ],
+    "metadata": {
+      "episodes": 18,
+      "episodeMinutes": 50,
+      "director": "宋岚",
+      "cast": "顾南 / 闻笛 / 何岸",
+      "network": "星潮卫视",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-12-10T10:00:00Z"
+  },
+  {
+    "id": 30,
+    "slug": "spring-at-the-alleys-end",
+    "type": "tv",
+    "typeLabel": "电视剧",
+    "title": "巷口的春天",
+    "originalTitle": "Spring at the Alley's End",
+    "tagline": "一条旧巷，住着三代人的春天。",
+    "summary": "老巷要改造的消息传开后，修鞋铺、裁缝店和楼上那户总在吵架的邻居，各自打起了搬走的主意。可巷口那棵年年不开花的树，偏偏在这个春天冒出了第一个花苞。",
+    "coverUrl": "/posters/spring-at-the-alleys-end.svg",
+    "releaseYear": 2024,
+    "status": "completed",
+    "statusLabel": "已完结",
+    "rating": 8.7,
+    "ratingCount": 58760,
+    "creator": "沈木",
+    "region": "中国大陆",
+    "featured": false,
+    "genres": [
+      {
+        "slug": "family",
+        "name": "家庭"
+      },
+      {
+        "slug": "drama",
+        "name": "剧情"
+      },
+      {
+        "slug": "slice-of-life",
+        "name": "日常"
+      }
+    ],
+    "metadata": {
+      "episodes": 20,
+      "episodeMinutes": 40,
+      "director": "沈木",
+      "cast": "何岸 / 宋知意 / 白露",
+      "network": "月海视频",
+      "language": "汉语普通话"
+    },
+    "createdAt": "2026-08-21T10:00:00Z"
+  }
+]

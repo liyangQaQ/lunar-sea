@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="poster-title poster-desc">
+<title id="poster-title">白昼失火 封面</title>
+<desc id="poster-desc">白昼失火，许眠作品，2022年。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.45" y2="1">
+    <stop offset="0" stop-color="#3c1914"/>
+    <stop offset="1" stop-color="#1c0907"/>
+  </linearGradient>
+  <radialGradient id="glowAccent" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ff8b4e" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ff8b4e" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent2" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#e1be84" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#e1be84" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moon" cx="32%" cy="28%" r="78%">
+    <stop offset="0" stop-color="#f4e7d2"/>
+    <stop offset=".7" stop-color="#f4e7d2"/>
+    <stop offset="1" stop-color="#e1be84"/>
+  </radialGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1c0907" stop-opacity="0"/>
+    <stop offset="1" stop-color="#1c0907" stop-opacity=".97"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer in="mono"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <filter id="soft8" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <clipPath id="clip"><rect width="600" height="900"/></clipPath>
+  <clipPath id="clipArch"><path d="M 150 640 V 330 A 150 150 0 0 1 450 330 V 640 Z"/></clipPath>
+  <clipPath id="clipShop"><path d="M 176 632 V 318 A 124 124 0 0 1 424 318 V 632 Z"/></clipPath>
+  <clipPath id="clipPlanet"><circle cx="300" cy="330" r="158"/></clipPath>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<g clip-path="url(#clip)">
+<path d="M 150 640 V 330 A 150 150 0 0 1 450 330 V 640 Z" fill="#e1be84" opacity=".94"/><g clip-path="url(#clipArch)"><circle cx="300" cy="438" r="108" fill="#ff8b4e"/><path d="M 80 650 L 410 330 L 520 330 L 520 490 L 250 700 L 80 700 Z" fill="#1c0907" opacity=".35"/><rect x="150" y="180" width="300" height="90" fill="#1c0907" opacity=".18"/><path d="M 300 180 V 640" stroke="#1c0907" stroke-width="1" opacity=".25"/></g><path d="M 150 640 V 330 A 150 150 0 0 1 450 330 V 640 Z" fill="none" stroke="#f4e7d2" stroke-width="1.6" opacity=".5"/><g stroke="#f4e7d2" stroke-width="1" opacity=".25"><path d="M 150 640 H 450"/><path d="M 110 640 V 690 M 490 640 V 690"/><path d="M 60 690 H 540"/></g><g fill="none" stroke="#f4e7d2" stroke-width="1.2" opacity=".55"><path d="M 98 286 q 9 -11 18 0 q 9 -11 18 0"/><path d="M 492 226 q 7 -9 14 0 q 7 -9 14 0"/></g><g fill="none" stroke="#f4e7d2" opacity=".2"><circle cx="300" cy="438" r="158"/><circle cx="300" cy="438" r="208"/><path d="M 20 438 H 580"/></g><rect x="0" y="700" width="600" height="200" fill="#1c0907" opacity=".52"/>
+</g>
+<rect x="0" y="544" width="600" height="356" fill="url(#fade)"/>
+<text x="44" y="744" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="74" font-weight="700" letter-spacing="1.5" fill="#f4e7d2">白昼失火</text>
+<text x="44" y="785" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" font-style="italic" letter-spacing=".3" fill="#f4e7d2" opacity=".64">Daylight on Fire</text>
+<line x1="44" y1="812" x2="556" y2="812" stroke="#f4e7d2" stroke-width="1" opacity=".24"/>
+<text x="44" y="845" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="12" letter-spacing="1.6" fill="#f4e7d2" opacity=".74">许眠 作品 · 中国大陆</text>
+<text x="556" y="845" text-anchor="end" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" fill="#f4e7d2" opacity=".78">2022</text>
+<rect x="44" y="45" width="8" height="8" fill="#ff8b4e"/>
+<text x="62" y="55" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#f4e7d2" opacity=".8">月海 · LUNAR SEA</text>
+<text x="556" y="55" text-anchor="end" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#f4e7d2" opacity=".8">FILM — 04</text>
+<line x1="44" y1="76" x2="556" y2="76" stroke="#f4e7d2" stroke-width="1" opacity=".26"/>
+<rect width="600" height="900" filter="url(#grain)" opacity=".2" style="mix-blend-mode:soft-light"/>
+</svg>

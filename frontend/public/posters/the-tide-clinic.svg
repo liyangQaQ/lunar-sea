@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="poster-title poster-desc">
+<title id="poster-title">潮汐诊所 封面</title>
+<desc id="poster-desc">潮汐诊所，温言作品，2026年。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.45" y2="1">
+    <stop offset="0" stop-color="#0c2a30"/>
+    <stop offset="1" stop-color="#05161b"/>
+  </linearGradient>
+  <radialGradient id="glowAccent" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ef6e4f" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ef6e4f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent2" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#7cc4bb" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#7cc4bb" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moon" cx="32%" cy="28%" r="78%">
+    <stop offset="0" stop-color="#f0e8d8"/>
+    <stop offset=".7" stop-color="#f0e8d8"/>
+    <stop offset="1" stop-color="#7cc4bb"/>
+  </radialGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#05161b" stop-opacity="0"/>
+    <stop offset="1" stop-color="#05161b" stop-opacity=".97"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer in="mono"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <filter id="soft8" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <clipPath id="clip"><rect width="600" height="900"/></clipPath>
+  <clipPath id="clipArch"><path d="M 150 640 V 330 A 150 150 0 0 1 450 330 V 640 Z"/></clipPath>
+  <clipPath id="clipShop"><path d="M 176 632 V 318 A 124 124 0 0 1 424 318 V 632 Z"/></clipPath>
+  <clipPath id="clipPlanet"><circle cx="300" cy="330" r="158"/></clipPath>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<g clip-path="url(#clip)">
+<circle cx="280.0" cy="250.4" r="2.4" fill="#7cc4bb" opacity="0.61"/><circle cx="200.5" cy="112.0" r="2.4" fill="#f0e8d8" opacity="0.40"/><circle cx="75.5" cy="181.3" r="0.9" fill="#f0e8d8" opacity="0.40"/><circle cx="258.2" cy="147.0" r="0.9" fill="#f0e8d8" opacity="0.35"/><circle cx="129.1" cy="180.8" r="0.9" fill="#f0e8d8" opacity="0.68"/><circle cx="125.4" cy="152.7" r="2.4" fill="#f0e8d8" opacity="0.70"/><circle cx="75.7" cy="173.4" r="1.8" fill="#f0e8d8" opacity="0.30"/><circle cx="177.5" cy="206.8" r="0.7" fill="#f0e8d8" opacity="0.27"/><circle cx="383.5" cy="197.3" r="1.1" fill="#f0e8d8" opacity="0.58"/><circle cx="266.4" cy="170.3" r="1.8" fill="#7cc4bb" opacity="0.25"/><circle cx="561.2" cy="99.5" r="0.9" fill="#f0e8d8" opacity="0.64"/><circle cx="481.5" cy="144.7" r="0.9" fill="#f0e8d8" opacity="0.59"/><circle cx="548.8" cy="207.1" r="2.4" fill="#f0e8d8" opacity="0.61"/><circle cx="431.3" cy="258.5" r="0.7" fill="#f0e8d8" opacity="0.46"/><circle cx="352.5" cy="149.7" r="1.4" fill="#f0e8d8" opacity="0.48"/><circle cx="467.0" cy="119.9" r="0.9" fill="#f0e8d8" opacity="0.37"/><circle cx="484.3" cy="246.9" r="2.4" fill="#f0e8d8" opacity="0.41"/><circle cx="383.2" cy="201.8" r="0.9" fill="#f0e8d8" opacity="0.55"/><circle cx="425.5" cy="239.2" r="2.4" fill="#7cc4bb" opacity="0.25"/><circle cx="166.8" cy="150.9" r="1.8" fill="#f0e8d8" opacity="0.45"/><circle cx="352.8" cy="124.6" r="1.8" fill="#f0e8d8" opacity="0.36"/><circle cx="261.0" cy="255.4" r="2.4" fill="#f0e8d8" opacity="0.27"/><circle cx="344.9" cy="109.3" r="0.7" fill="#f0e8d8" opacity="0.61"/><circle cx="482.5" cy="216.7" r="2.4" fill="#f0e8d8" opacity="0.49"/><circle cx="457.8" cy="169.9" r="0.9" fill="#f0e8d8" opacity="0.31"/><circle cx="97.3" cy="218.6" r="1.1" fill="#f0e8d8" opacity="0.45"/><circle cx="483.5" cy="253.8" r="1.1" fill="#f0e8d8" opacity="0.29"/><circle cx="145.3" cy="220.4" r="0.9" fill="#7cc4bb" opacity="0.59"/><circle cx="301.4" cy="123.0" r="0.9" fill="#f0e8d8" opacity="0.64"/><circle cx="202.2" cy="255.2" r="0.7" fill="#f0e8d8" opacity="0.22"/><circle cx="119.5" cy="195.1" r="0.9" fill="#f0e8d8" opacity="0.67"/><circle cx="525.7" cy="237.8" r="0.7" fill="#f0e8d8" opacity="0.32"/><circle cx="441.7" cy="124.7" r="1.8" fill="#f0e8d8" opacity="0.52"/><circle cx="397.8" cy="206.0" r="1.1" fill="#f0e8d8" opacity="0.37"/><circle cx="330.9" cy="113.0" r="1.4" fill="#f0e8d8" opacity="0.48"/><circle cx="395.1" cy="97.6" r="1.4" fill="#f0e8d8" opacity="0.40"/><circle cx="328.7" cy="249.2" r="1.8" fill="#7cc4bb" opacity="0.23"/><circle cx="205.9" cy="184.7" r="1.4" fill="#f0e8d8" opacity="0.21"/><circle cx="121.7" cy="236.2" r="1.4" fill="#f0e8d8" opacity="0.67"/><circle cx="154.4" cy="208.2" r="1.1" fill="#f0e8d8" opacity="0.24"/><circle cx="475.2" cy="248.8" r="1.1" fill="#f0e8d8" opacity="0.36"/><circle cx="213.6" cy="139.6" r="0.9" fill="#f0e8d8" opacity="0.44"/><circle cx="452" cy="212" r="96" fill="#ef6e4f" opacity=".88"/><circle cx="452" cy="212" r="132" fill="none" stroke="#f0e8d8" stroke-width="1" opacity=".2"/><rect x="176" y="330" width="248" height="306" fill="#05161b" stroke="#f0e8d8" stroke-width="1.6" opacity=".96"/><path d="M 148 330 L 300 236 L 452 330 Z" fill="#7cc4bb" opacity=".9"/><path d="M 148 330 L 300 236 L 452 330" fill="none" stroke="#f0e8d8" stroke-width="1.5" opacity=".6"/><circle cx="300" cy="392" r="34" fill="#ef6e4f" opacity=".95"/><g fill="#f0e8d8"><rect x="293" y="372" width="14" height="40" rx="2"/><rect x="280" y="385" width="40" height="14" rx="2"/></g><rect x="198" y="452" width="38" height="58" fill="#7cc4bb" opacity=".72"/><rect x="198" y="452" width="38" height="58" fill="none" stroke="#f0e8d8" stroke-width="1" opacity=".4"/><path d="M 217 452 V 510" stroke="#f0e8d8" stroke-width="1" opacity=".35"/><rect x="248" y="452" width="38" height="58" fill="#7cc4bb" opacity=".72"/><rect x="248" y="452" width="38" height="58" fill="none" stroke="#f0e8d8" stroke-width="1" opacity=".4"/><path d="M 267 452 V 510" stroke="#f0e8d8" stroke-width="1" opacity=".35"/><rect x="330" y="452" width="38" height="58" fill="#7cc4bb" opacity=".72"/><rect x="330" y="452" width="38" height="58" fill="none" stroke="#f0e8d8" stroke-width="1" opacity=".4"/><path d="M 349 452 V 510" stroke="#f0e8d8" stroke-width="1" opacity=".35"/><rect x="380" y="452" width="38" height="58" fill="#7cc4bb" opacity=".72"/><rect x="380" y="452" width="38" height="58" fill="none" stroke="#f0e8d8" stroke-width="1" opacity=".4"/><path d="M 399 452 V 510" stroke="#f0e8d8" stroke-width="1" opacity=".35"/><rect x="272" y="540" width="56" height="96" fill="#ef6e4f" opacity=".32" stroke="#f0e8d8" stroke-width="1.2"/><circle cx="300" cy="564" r="30" fill="url(#glowAccent)" opacity=".55"/><text x="300" y="530" text-anchor="middle" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="4" fill="#f0e8d8" opacity=".7">24H</text><path d="M -20 654 C 110 620 200 676 320 648 C 430 622 520 656 620 634 V 920 H -20 Z" fill="#05161b" opacity=".86"/><g fill="none" stroke="#f0e8d8" stroke-width="1" opacity=".24"><path d="M -10 692 C 120 660 220 706 340 678 C 450 652 540 674 610 662"/><path d="M -10 736 C 140 706 240 748 360 722 C 470 698 550 714 610 704"/></g><g><line x1="500" y1="628" x2="500" y2="682" stroke="#f0e8d8" stroke-width="2" opacity=".6"/><circle cx="500" cy="620" r="8" fill="#ef6e4f"/><circle cx="500" cy="620" r="24" fill="none" stroke="#ef6e4f" stroke-width="1" opacity=".45"/></g><path d="M 120 170 Q 120 176 126 176 Q 120 176 120 182 Q 120 176 114 176 Q 120 176 120 170 Z" fill="#7cc4bb" opacity="0.8"/><path d="M 540 295 Q 540 300 545 300 Q 540 300 540 305 Q 540 300 535 300 Q 540 300 540 295 Z" fill="#f0e8d8" opacity="0.6"/>
+</g>
+<rect x="0" y="544" width="600" height="356" fill="url(#fade)"/>
+<text x="44" y="744" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="74" font-weight="700" letter-spacing="1.5" fill="#f0e8d8">潮汐诊所</text>
+<text x="44" y="785" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" font-style="italic" letter-spacing=".3" fill="#f0e8d8" opacity=".64">The Tide Clinic</text>
+<line x1="44" y1="812" x2="556" y2="812" stroke="#f0e8d8" stroke-width="1" opacity=".24"/>
+<text x="44" y="845" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="12" letter-spacing="1.6" fill="#f0e8d8" opacity=".74">温言 作品 · 中国大陆</text>
+<text x="556" y="845" text-anchor="end" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" fill="#f0e8d8" opacity=".78">2026</text>
+<rect x="44" y="45" width="8" height="8" fill="#ef6e4f"/>
+<text x="62" y="55" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#f0e8d8" opacity=".8">月海 · LUNAR SEA</text>
+<text x="556" y="55" text-anchor="end" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#f0e8d8" opacity=".8">TV SERIES — 25</text>
+<line x1="44" y1="76" x2="556" y2="76" stroke="#f0e8d8" stroke-width="1" opacity=".26"/>
+<rect width="600" height="900" filter="url(#grain)" opacity=".2" style="mix-blend-mode:soft-light"/>
+</svg>

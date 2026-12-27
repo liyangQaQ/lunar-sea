@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: lunar-sea-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lunar_sea}
+    username: ${DB_USERNAME:lunar_sea}
+    password: ${DB_PASSWORD:lunar_sea}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  web:
+    resources:
+      add-mappings: false
+  servlet:
+    multipart:
+      # Admin uploads: gallery images are checked against 40MB in code; novel
+      # files (EPUB/PDF/AZW3) can legitimately be up to ~100MB.
+      max-file-size: 128MB
+      max-request-size: 132MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  storage:
+    # Default 'local' keeps local filesystem mode untouched on your desktop.
+    # Set STORAGE_TYPE=s3 and STORAGE_PUBLIC_BASE_URL=https://cdn.example.com when deploying to cloud.
+    type: ${STORAGE_TYPE:local}
+    public-base-url: ${STORAGE_PUBLIC_BASE_URL:}
+    s3:
+      endpoint: ${S3_ENDPOINT:}
+      region: ${S3_REGION:auto}
+      bucket: ${S3_BUCKET:}
+      access-key: ${S3_ACCESS_KEY:}
+      secret-key: ${S3_SECRET_KEY:}
+  media:
+    # Local media derivatives (videos, subtitles, thumbnails). Override with MEDIA_ROOT.
+    root: ${MEDIA_ROOT:E:/lunar-sea-media}
+  media-admin:
+    # Local tools used when an administrator adds a video or novel resource.
+    ffmpeg: ${FFMPEG_PATH:D:/JianyingPro/11.6.0.14552/ffmpeg.exe}
+    python-executable: ${NOVEL_PYTHON:D:/python_version/python3.14.6/python.exe}
+    python-path: ${NOVEL_PYTHONPATH:C:/Users/liyang/Desktop/lunar-sea/.cache/pydeps}
+    scripts-dir: ${APP_SCRIPTS_DIR:C:/Users/liyang/Desktop/lunar-sea/scripts}
+    novel-dsn: ${NOVEL_DSN:postgresql://lunar_sea:lunar_sea@localhost:5432/lunar_sea}
+  gallery:
+    # Admin gallery management works directly on these local folders.
+    # Originals are kept in source-dir (same folder the Python importer reads);
+    # deleted originals are moved to trash-dir instead of being erased.
+    source-dir: ${GALLERY_SOURCE_DIR:C:/Users/liyang/Pictures/shaft}
+    public-dir: ${GALLERY_PUBLIC_DIR:C:/Users/liyang/Desktop/lunar-sea/frontend/public/gallery}
+    trash-dir: ${GALLERY_TRASH_DIR:C:/Users/liyang/Desktop/lunar-sea/.cache/gallery-trash}
+
+logging:
+  level:
+    root: INFO
+    com.lunarsea: INFO

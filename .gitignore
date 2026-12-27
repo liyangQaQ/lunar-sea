@@ -1,0 +1,42 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+vite.config.ts.timestamp-*
+
+# Java / backend
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Build logs and local tooling
+*.log
+.cache/
+.npm-cache/
+
+# Local gallery derivatives (synced to COS; keep out of git)
+frontend/public/gallery/
+
+# Local database backups
+lunar_sea_backup.sql
+lunar_sea_backup.sql.gz
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="poster-title poster-desc">
+<title id="poster-title">半糖时光 封面</title>
+<desc id="poster-desc">半糖时光，许眠作品，2025年。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.45" y2="1">
+    <stop offset="0" stop-color="#f4e3d7"/>
+    <stop offset="1" stop-color="#e2c7b6"/>
+  </linearGradient>
+  <radialGradient id="glowAccent" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#d96a5a" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#d96a5a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent2" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#6c9e91" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#6c9e91" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moon" cx="32%" cy="28%" r="78%">
+    <stop offset="0" stop-color="#36262c"/>
+    <stop offset=".7" stop-color="#36262c"/>
+    <stop offset="1" stop-color="#6c9e91"/>
+  </radialGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4e3d7" stop-opacity="0"/>
+    <stop offset="1" stop-color="#f4e3d7" stop-opacity=".97"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer in="mono"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <filter id="soft8" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <clipPath id="clip"><rect width="600" height="900"/></clipPath>
+  <clipPath id="clipArch"><path d="M 150 640 V 330 A 150 150 0 0 1 450 330 V 640 Z"/></clipPath>
+  <clipPath id="clipShop"><path d="M 176 632 V 318 A 124 124 0 0 1 424 318 V 632 Z"/></clipPath>
+  <clipPath id="clipPlanet"><circle cx="300" cy="330" r="158"/></clipPath>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<g clip-path="url(#clip)">
+<circle cx="452" cy="218" r="104" fill="#d96a5a" opacity=".9"/><g fill="none" stroke="#36262c" stroke-width="1" opacity=".2"><circle cx="452" cy="218" r="140"/><circle cx="452" cy="218" r="178"/></g><rect x="60" y="596" width="480" height="210" fill="#e2c7b6" opacity=".72"/><path d="M 120 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 180 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 240 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 300 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 360 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 420 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 480 596 V 806" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 60 660 H 540 M 60 724 H 540 M 60 788 H 540" stroke="#36262c" stroke-width="1" opacity=".16"/><path d="M 40 120 H 560 V 132 L 540 166 H 60 L 40 132 Z" fill="#d96a5a" opacity=".82"/><rect x="98" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="156" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="214" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="272" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="330" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="388" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="446" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><rect x="504" y="120" width="29" height="46" fill="#36262c" opacity=".12"/><path d="M 40 120 H 560 V 132 L 540 166 H 60 L 40 132 Z" fill="none" stroke="#36262c" stroke-width="1.2" opacity=".45"/><ellipse cx="300" cy="566" rx="176" ry="34" fill="#36262c" opacity=".72"/><ellipse cx="300" cy="552" rx="176" ry="34" fill="#36262c" opacity=".92"/><path d="M 300 586 V 700" stroke="#36262c" stroke-width="6" opacity=".72"/><path d="M 236 700 H 364" stroke="#36262c" stroke-width="5" opacity=".72"/><ellipse cx="382" cy="548" rx="52" ry="14" fill="#e2c7b6" stroke="#36262c" stroke-width="1.2" opacity=".9"/><path d="M 352 538 L 358 498 H 406 L 412 538 Z" fill="#d96a5a" opacity=".95"/><path d="M 352 514 H 412" stroke="#36262c" stroke-width="1.6" opacity=".4"/><path d="M 360 498 Q 370 470 382 486 Q 394 470 404 498" fill="none" stroke="#6c9e91" stroke-width="2.6" opacity=".85"/><circle cx="382" cy="478" r="8" fill="#6c9e91" opacity=".95"/><ellipse cx="228" cy="556" rx="31" ry="9" fill="#e2c7b6" stroke="#36262c" stroke-width="1" opacity=".75"/><path d="M 209 520 H 247 L 242 552 H 214 Z" fill="#36262c" opacity=".86"/><path d="M 247 526 Q 266 528 262 542 Q 256 552 243 548" fill="none" stroke="#36262c" stroke-width="3" opacity=".86"/><path d="M 218 506 Q 212 494 220 484 M 236 506 Q 230 494 238 484" fill="none" stroke="#36262c" stroke-width="1.4" opacity=".35"/><ellipse cx="290" cy="556" rx="31" ry="9" fill="#e2c7b6" stroke="#36262c" stroke-width="1" opacity=".75"/><path d="M 271 520 H 309 L 304 552 H 276 Z" fill="#36262c" opacity=".86"/><path d="M 309 526 Q 328 528 324 542 Q 318 552 305 548" fill="none" stroke="#36262c" stroke-width="3" opacity=".86"/><path d="M 280 506 Q 274 494 282 484 M 298 506 Q 292 494 300 484" fill="none" stroke="#36262c" stroke-width="1.4" opacity=".35"/><g fill="#e2c7b6" stroke="#36262c" stroke-width="1" opacity=".8"><rect x="320" y="574" width="15" height="15" rx="1.5" transform="rotate(12 327 581)"/><rect x="338" y="580" width="14" height="14" rx="1.5" transform="rotate(-8 345 587)"/></g><path d="M 132 264 Q 132 272 140 272 Q 132 272 132 280 Q 132 272 124 272 Q 132 272 132 264 Z" fill="#6c9e91" opacity="0.8"/><path d="M 498 380 Q 498 386 504 386 Q 498 386 498 392 Q 498 386 492 386 Q 498 386 498 380 Z" fill="#d96a5a" opacity="0.8"/>
+</g>
+<rect x="0" y="544" width="600" height="356" fill="url(#fade)"/>
+<text x="44" y="744" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="74" font-weight="700" letter-spacing="1.5" fill="#36262c">半糖时光</text>
+<text x="44" y="785" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" font-style="italic" letter-spacing=".3" fill="#36262c" opacity=".64">Half-Sugar Days</text>
+<line x1="44" y1="812" x2="556" y2="812" stroke="#36262c" stroke-width="1" opacity=".24"/>
+<text x="44" y="845" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="12" letter-spacing="1.6" fill="#36262c" opacity=".74">许眠 作品 · 中国大陆</text>
+<text x="556" y="845" text-anchor="end" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" fill="#36262c" opacity=".78">2025</text>
+<rect x="44" y="45" width="8" height="8" fill="#d96a5a"/>
+<text x="62" y="55" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#36262c" opacity=".8">月海 · LUNAR SEA</text>
+<text x="556" y="55" text-anchor="end" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#36262c" opacity=".8">TV SERIES — 28</text>
+<line x1="44" y1="76" x2="556" y2="76" stroke="#36262c" stroke-width="1" opacity=".26"/>
+<rect width="600" height="900" filter="url(#grain)" opacity=".2" style="mix-blend-mode:soft-light"/>
+</svg>

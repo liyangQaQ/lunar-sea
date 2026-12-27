@@ -1,0 +1,7 @@
+beautifulsoup4>=4.12
+lxml>=5.0
+Pillow>=10.0
+pypinyin>=0.51
+psycopg[binary]>=3.2
+PyMuPDF>=1.24
+mobi>=0.3.3

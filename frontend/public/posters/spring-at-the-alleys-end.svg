@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="poster-title poster-desc">
+<title id="poster-title">巷口的春天 封面</title>
+<desc id="poster-desc">巷口的春天，沈木作品，2024年。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.45" y2="1">
+    <stop offset="0" stop-color="#f3e7d3"/>
+    <stop offset="1" stop-color="#dcc9ae"/>
+  </linearGradient>
+  <radialGradient id="glowAccent" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#e0704f" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#e0704f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent2" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#7fa383" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#7fa383" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="moon" cx="32%" cy="28%" r="78%">
+    <stop offset="0" stop-color="#2c3a34"/>
+    <stop offset=".7" stop-color="#2c3a34"/>
+    <stop offset="1" stop-color="#7fa383"/>
+  </radialGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f3e7d3" stop-opacity="0"/>
+    <stop offset="1" stop-color="#f3e7d3" stop-opacity=".97"/>
+  </linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer in="mono"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <filter id="soft8" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <clipPath id="clip"><rect width="600" height="900"/></clipPath>
+  <clipPath id="clipArch"><path d="M 150 640 V 330 A 150 150 0 0 1 450 330 V 640 Z"/></clipPath>
+  <clipPath id="clipShop"><path d="M 176 632 V 318 A 124 124 0 0 1 424 318 V 632 Z"/></clipPath>
+  <clipPath id="clipPlanet"><circle cx="300" cy="330" r="158"/></clipPath>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<g clip-path="url(#clip)">
+<circle cx="300" cy="356" r="82" fill="#e0704f" opacity=".9"/><circle cx="300" cy="356" r="120" fill="none" stroke="#2c3a34" stroke-width="1" opacity=".16"/><path d="M 0 120 L 236 300 V 640 L 0 900 Z" fill="#dcc9ae" opacity=".86"/><path d="M 600 120 L 364 300 V 640 L 600 900 Z" fill="#dcc9ae" opacity=".7"/><path d="M 0 120 L 236 300 V 640 L 0 900 Z" fill="none" stroke="#2c3a34" stroke-width="1.5" opacity=".45"/><path d="M 600 120 L 364 300 V 640 L 600 900 Z" fill="none" stroke="#2c3a34" stroke-width="1.5" opacity=".45"/><path d="M 236 640 H 364 L 600 900 H 0 Z" fill="#dcc9ae" opacity=".65"/><path d="M 236 640 H 364 L 470 770 H 130 Z" fill="#2c3a34" opacity=".08"/><g fill="#7fa383" opacity=".55" stroke="#2c3a34" stroke-width="1" stroke-opacity=".35"><path d="M 62 330 L 120 356 V 434 L 62 446 Z"/><path d="M 144 384 L 190 404 V 462 L 144 470 Z"/></g><g fill="#2c3a34" opacity=".2"><path d="M 60 560 L 132 536 V 656 L 60 716 Z"/><path d="M 160 512 L 204 492 V 592 L 160 612 Z"/></g><g fill="#7fa383" opacity=".45" stroke="#2c3a34" stroke-width="1" stroke-opacity=".35"><path d="M 538 330 L 480 356 V 434 L 538 446 Z"/><path d="M 456 384 L 410 404 V 462 L 456 470 Z"/></g><g fill="none" stroke="#2c3a34" stroke-width="1.2" opacity=".5"><path d="M 60 240 Q 300 300 540 240"/><path d="M 130 286 Q 300 330 470 286"/></g><path d="M 150 268 l 0 34 l 16 -8 l 0 -26 Z" fill="#e0704f" opacity=".9"/><path d="M 222 288 l 0 34 l 16 -8 l 0 -26 Z" fill="#7fa383" opacity=".9"/><path d="M 300 296 l 0 34 l 16 -8 l 0 -26 Z" fill="#e0704f" opacity=".9"/><path d="M 378 288 l 0 34 l 16 -8 l 0 -26 Z" fill="#7fa383" opacity=".9"/><path d="M 450 268 l 0 34 l 16 -8 l 0 -26 Z" fill="#e0704f" opacity=".9"/><g fill="none" stroke="#2c3a34" stroke-width="2.2" opacity=".7"><path d="M 600 186 C 520 196 470 226 428 268"/><path d="M 510 208 C 492 190 484 174 484 158"/><path d="M 462 238 C 442 240 424 234 410 222"/></g><circle cx="484" cy="152" r="8" fill="#e0704f" opacity=".92"/><circle cx="452" cy="190" r="7" fill="#7fa383" opacity=".92"/><circle cx="424" cy="224" r="6" fill="#e0704f" opacity=".92"/><circle cx="500" cy="214" r="6" fill="#e0704f" opacity=".92"/><circle cx="436" cy="262" r="7" fill="#7fa383" opacity=".92"/><circle cx="412" cy="216" r="5" fill="#e0704f" opacity=".92"/><g transform="translate(92 742) scale(1.0)"><path d="M -26 0 H 26 L 20 46 H -20 Z" fill="#e0704f" opacity=".88"/><path d="M -30 0 H 30 V 10 H -30 Z" fill="#2c3a34" opacity=".55"/><g fill="#7fa383" opacity=".86"><ellipse cx="-16" cy="-24" rx="10" ry="24" transform="rotate(-24 -16 -24)"/><ellipse cx="0" cy="-34" rx="10" ry="28"/><ellipse cx="16" cy="-22" rx="10" ry="22" transform="rotate(24 16 -22)"/></g></g><g transform="translate(170 700) scale(0.78)"><path d="M -26 0 H 26 L 20 46 H -20 Z" fill="#e0704f" opacity=".88"/><path d="M -30 0 H 30 V 10 H -30 Z" fill="#2c3a34" opacity=".55"/><g fill="#7fa383" opacity=".86"><ellipse cx="-16" cy="-24" rx="10" ry="24" transform="rotate(-24 -16 -24)"/><ellipse cx="0" cy="-34" rx="10" ry="28"/><ellipse cx="16" cy="-22" rx="10" ry="22" transform="rotate(24 16 -22)"/></g></g><g transform="translate(500 760) scale(1.05)"><path d="M -26 0 H 26 L 20 46 H -20 Z" fill="#e0704f" opacity=".88"/><path d="M -30 0 H 30 V 10 H -30 Z" fill="#2c3a34" opacity=".55"/><g fill="#7fa383" opacity=".86"><ellipse cx="-16" cy="-24" rx="10" ry="24" transform="rotate(-24 -16 -24)"/><ellipse cx="0" cy="-34" rx="10" ry="28"/><ellipse cx="16" cy="-22" rx="10" ry="22" transform="rotate(24 16 -22)"/></g></g><g fill="none" stroke="#2c3a34" stroke-width="1.5" opacity=".55"><path d="M 184 150 q 8 -9 16 0 q 8 -9 16 0"/><path d="M 246 124 q 7 -8 14 0 q 7 -8 14 0"/></g><g transform="translate(468 566)" fill="#2c3a34" opacity=".75"><path d="M 0 34 C 0 14 12 4 28 4 C 44 4 56 14 56 34 Z"/><circle cx="40" cy="0" r="12"/><path d="M 32 -8 L 29 -24 L 42 -14 Z M 46 -8 L 53 -23 L 54 -7 Z"/><path d="M 56 30 C 82 26 86 6 72 -4" fill="none" stroke="#2c3a34" stroke-width="7" stroke-linecap="round"/></g><path d="M 348 190 Q 348 196 354 196 Q 348 196 348 202 Q 348 196 342 196 Q 348 196 348 190 Z" fill="#e0704f" opacity="0.8"/><path d="M 520 357 Q 520 362 525 362 Q 520 362 520 367 Q 520 362 515 362 Q 520 362 520 357 Z" fill="#7fa383" opacity="0.75"/>
+</g>
+<rect x="0" y="544" width="600" height="356" fill="url(#fade)"/>
+<text x="44" y="744" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="67" font-weight="700" letter-spacing="1.5" fill="#2c3a34">巷口的春天</text>
+<text x="44" y="785" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" font-style="italic" letter-spacing=".3" fill="#2c3a34" opacity=".64">Spring at the Alley's End</text>
+<line x1="44" y1="812" x2="556" y2="812" stroke="#2c3a34" stroke-width="1" opacity=".24"/>
+<text x="44" y="845" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="12" letter-spacing="1.6" fill="#2c3a34" opacity=".74">沈木 作品 · 中国大陆</text>
+<text x="556" y="845" text-anchor="end" font-family="'Newsreader','Georgia','Times New Roman',serif" font-size="19" fill="#2c3a34" opacity=".78">2024</text>
+<rect x="44" y="45" width="8" height="8" fill="#e0704f"/>
+<text x="62" y="55" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#2c3a34" opacity=".8">月海 · LUNAR SEA</text>
+<text x="556" y="55" text-anchor="end" font-family="'Bahnschrift','DIN Alternate','Arial Narrow',sans-serif" font-size="13" letter-spacing="3" fill="#2c3a34" opacity=".8">TV SERIES — 30</text>
+<line x1="44" y1="76" x2="556" y2="76" stroke="#2c3a34" stroke-width="1" opacity=".26"/>
+<rect width="600" height="900" filter="url(#grain)" opacity=".2" style="mix-blend-mode:soft-light"/>
+</svg>

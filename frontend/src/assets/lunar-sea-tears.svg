@@ -1,0 +1,552 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" width="900" height="1000" role="img" aria-labelledby="lst-title lst-desc">
+  <title id="lst-title">月海之泪</title>
+  <desc id="lst-desc">月海原创主题视觉：深蓝静谧夜海之上，银白弯月怀抱微光月海，一滴凝结的星月之泪垂落海面，激起银蓝涟漪与细碎月光倒影。题字“月海之泪 / TEARS OF THE LUNAR SEA”。</desc>
+
+  <defs>
+    <!-- Deep midnight sapphire sky & abyssal sea -->
+    <linearGradient id="lst-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="30%" stop-color="#061026"/>
+      <stop offset="58%" stop-color="#0b1e47"/>
+      <stop offset="65.6%" stop-color="#143475"/>
+      <stop offset="66.1%" stop-color="#08183a"/>
+      <stop offset="82%" stop-color="#040d22"/>
+      <stop offset="100%" stop-color="#02050f"/>
+    </linearGradient>
+
+    <!-- Atmospheric cobalt & pearl glow behind the moon -->
+    <radialGradient id="lst-sky-aura" cx="450" cy="316" r="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b7eff" stop-opacity="0.34"/>
+      <stop offset="38%" stop-color="#2c69e8" stop-opacity="0.16"/>
+      <stop offset="72%" stop-color="#143270" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#050d20" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp luminous moon halo -->
+    <radialGradient id="lst-moon-halo" cx="434" cy="342" r="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8f2ff" stop-opacity="0.32"/>
+      <stop offset="46%" stop-color="#6fa6ff" stop-opacity="0.17"/>
+      <stop offset="76%" stop-color="#2c69e8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b1a3d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Horizon mist band (objectBoundingBox so ellipse fades seamlessly to 0 with zero clipping seam) -->
+    <radialGradient id="lst-horizon-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#87baff" stop-opacity="0.46"/>
+      <stop offset="36%" stop-color="#2c69e8" stop-opacity="0.22"/>
+      <stop offset="72%" stop-color="#122d68" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#061026" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft sea-surface radiance directly under impact point -->
+    <radialGradient id="lst-sea-radiance" cx="0.5" cy="0.08" r="0.52">
+      <stop offset="0%" stop-color="#d4e8ff" stop-opacity="0.46"/>
+      <stop offset="30%" stop-color="#5d96ff" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#2c69e8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050d21" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Dark lunar disc (Earthshine / Lunar Mare) -->
+    <radialGradient id="lst-earthshine" cx="38%" cy="68%" r="74%">
+      <stop offset="0%" stop-color="#1e3e7e"/>
+      <stop offset="46%" stop-color="#0f224d"/>
+      <stop offset="82%" stop-color="#08132d"/>
+      <stop offset="100%" stop-color="#050c1f"/>
+    </radialGradient>
+
+    <!-- Luminous silver-pearl crescent gradient -->
+    <linearGradient id="lst-crescent-fill" x1="0.18" y1="0.08" x2="0.82" y2="0.96">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#eff5ff"/>
+      <stop offset="76%" stop-color="#cbe1ff"/>
+      <stop offset="100%" stop-color="#8ebbff"/>
+    </linearGradient>
+
+    <!-- Inner luminance pooling at the bottom crescent cusp -->
+    <radialGradient id="lst-cusp-light" cx="448" cy="436" r="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="62%" stop-color="#dcebff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#8cbaff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Vertical moonlight filament connecting moon to tear -->
+    <linearGradient id="lst-thread" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#b4d4ff" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#5e96ff" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Descending light trail from tear to sea -->
+    <linearGradient id="lst-drop-trail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeaff" stop-opacity="0.68"/>
+      <stop offset="55%" stop-color="#6da4ff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#c9e1ff" stop-opacity="0.68"/>
+    </linearGradient>
+
+    <!-- Crystalline teardrop body -->
+    <linearGradient id="lst-tear-body" x1="0.28" y1="0" x2="0.72" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="28%" stop-color="#e3f0ff"/>
+      <stop offset="68%" stop-color="#76aeff"/>
+      <stop offset="100%" stop-color="#2c69e8"/>
+    </linearGradient>
+
+    <!-- Subtle warm pearl-gold core inside the tear -->
+    <radialGradient id="lst-tear-core" cx="50%" cy="66%" r="48%">
+      <stop offset="0%" stop-color="#fff9e8" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#c9e2ff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2c69e8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Horizontal fade for ripples & horizon line -->
+    <linearGradient id="lst-fade-x" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7eb3ff" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#7eb3ff" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#eef5ff" stop-opacity="0.94"/>
+      <stop offset="80%" stop-color="#7eb3ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7eb3ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="lst-fade-x-soft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4e89f5" stop-opacity="0"/>
+      <stop offset="26%" stop-color="#74acff" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#d7e8ff" stop-opacity="0.68"/>
+      <stop offset="74%" stop-color="#74acff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#4e89f5" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Reflection vertical fade mask -->
+    <linearGradient id="lst-reflect-fade-grad" x1="0" y1="656" x2="0" y2="878" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <mask id="lst-reflect-fade-mask">
+      <rect x="0" y="656" width="900" height="344" fill="url(#lst-reflect-fade-grad)"/>
+    </mask>
+
+    <!-- Layered deep ocean swells -->
+    <linearGradient id="lst-wave-1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1f48" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#050e24" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <linearGradient id="lst-wave-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071534" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#030816" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <linearGradient id="lst-wave-3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#040d21" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#02050e" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Bottom editorial scrim for crisp typography -->
+    <linearGradient id="lst-bottom-scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020612" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#020612" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#02050e" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Subtle orbital fade -->
+    <linearGradient id="lst-orbit-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6e7ff" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#6fa5ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#d6e7ff" stop-opacity="0.36"/>
+    </linearGradient>
+
+    <!-- Crescent cutout mask: luminous silver bowl cradling the shadowed lunar sea -->
+    <mask id="lst-crescent-mask">
+      <rect width="900" height="1000" fill="#000000"/>
+      <circle cx="450" cy="312" r="134" fill="#ffffff"/>
+      <circle cx="468" cy="276" r="123" fill="#000000"/>
+    </mask>
+
+    <!-- Inverted crescent mask for water reflection -->
+    <mask id="lst-reflect-crescent-mask">
+      <rect width="900" height="1000" fill="#000000"/>
+      <circle cx="450" cy="312" r="134" fill="#ffffff"/>
+      <circle cx="468" cy="276" r="123" fill="#000000"/>
+    </mask>
+
+    <clipPath id="lst-moon-clip">
+      <circle cx="450" cy="312" r="134"/>
+    </clipPath>
+
+    <clipPath id="lst-sea-clip">
+      <rect x="0" y="656" width="900" height="344"/>
+    </clipPath>
+
+    <!-- Refined optical filters -->
+    <filter id="lst-glow-wide" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <filter id="lst-glow-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="lst-glow-crisp" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+
+    <!-- Soft ink-wash blur for lunar maria -->
+    <filter id="lst-mare-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <!-- Horizontal water-shimmer blur for ghostly moon reflection -->
+    <filter id="lst-water-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="11 1.6"/>
+    </filter>
+
+    <!-- Archival paper / film micro-grain -->
+    <filter id="lst-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+
+    <style>
+      @keyframes lst-tear-drift {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(5px); }
+      }
+      @keyframes lst-halo-breathe {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.78; }
+      }
+      @keyframes lst-ripple-expand {
+        0% {
+          transform: scale(0.45);
+          opacity: 0;
+        }
+        18% {
+          opacity: 0.68;
+        }
+        100% {
+          transform: scale(1.75);
+          opacity: 0;
+        }
+      }
+      @keyframes lst-shimmer-pulse {
+        0%, 100% { opacity: 0.74; }
+        50% { opacity: 1; }
+      }
+      @keyframes lst-star-twinkle {
+        0%, 100% { opacity: 0.22; }
+        50% { opacity: 0.92; }
+      }
+      .lst-tear-motion {
+        animation: lst-tear-drift 6.4s ease-in-out infinite;
+      }
+      .lst-halo-motion {
+        animation: lst-halo-breathe 6.4s ease-in-out infinite;
+      }
+      .lst-ripple-wave {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: lst-ripple-expand 6.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+      }
+      .lst-ripple-wave--delayed {
+        animation-delay: -3.2s;
+      }
+      .lst-glade-motion {
+        animation: lst-shimmer-pulse 5.6s ease-in-out infinite;
+      }
+      .lst-star {
+        animation: lst-star-twinkle 5.2s ease-in-out infinite;
+      }
+      .lst-star--b {
+        animation-duration: 7.6s;
+        animation-delay: -2.4s;
+      }
+      .lst-star--c {
+        animation-duration: 6.4s;
+        animation-delay: -4.1s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lst-tear-motion,
+        .lst-halo-motion,
+        .lst-ripple-wave,
+        .lst-glade-motion,
+        .lst-star {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- 1. SKY & DEEP SAPPHIRE BACKDROP -->
+  <rect width="900" height="1000" fill="url(#lst-bg)"/>
+  <rect width="900" height="720" fill="url(#lst-sky-aura)"/>
+  <!-- Seamless elliptical horizon radiance (zero hard edge) -->
+  <ellipse cx="450" cy="656" rx="460" ry="150" fill="url(#lst-horizon-glow)"/>
+
+  <!-- 2. SPARSE PINPOINT CONSTELLATION FIELD -->
+  <g fill="#dbeaff">
+    <circle class="lst-star" cx="112" cy="148" r="1.2" opacity="0.65"/>
+    <circle class="lst-star lst-star--b" cx="176" cy="228" r="0.9" opacity="0.45"/>
+    <circle class="lst-star lst-star--c" cx="234" cy="126" r="1.1" opacity="0.52"/>
+    <circle class="lst-star" cx="318" cy="108" r="0.8" opacity="0.38"/>
+    <circle class="lst-star lst-star--b" cx="596" cy="116" r="1.1" opacity="0.54"/>
+    <circle class="lst-star lst-star--c" cx="688" cy="162" r="1.3" opacity="0.68"/>
+    <circle class="lst-star" cx="764" cy="134" r="0.9" opacity="0.42"/>
+    <circle class="lst-star lst-star--b" cx="798" cy="242" r="1.2" opacity="0.55"/>
+    <circle class="lst-star lst-star--c" cx="732" cy="316" r="0.9" opacity="0.38"/>
+    <circle class="lst-star" cx="144" cy="342" r="1" opacity="0.44"/>
+    <circle class="lst-star lst-star--b" cx="198" cy="458" r="1.1" opacity="0.4"/>
+    <circle class="lst-star lst-star--c" cx="768" cy="436" r="1" opacity="0.42"/>
+    <circle class="lst-star" cx="104" cy="518" r="0.9" opacity="0.32"/>
+    <circle class="lst-star lst-star--b" cx="812" cy="534" r="0.8" opacity="0.32"/>
+    <circle class="lst-star lst-star--c" cx="644" cy="236" r="0.8" opacity="0.36"/>
+    <circle class="lst-star" cx="272" cy="256" r="0.8" opacity="0.34"/>
+  </g>
+
+  <!-- Crisp 4-point diamond starlight glints -->
+  <g fill="#f0f6ff">
+    <path class="lst-star lst-star--c" d="M688 154l1.5 6.5 6.5 1.5-6.5 1.5-1.5 6.5-1.5-6.5-6.5-1.5 6.5-1.5Z" opacity="0.85"/>
+    <path class="lst-star lst-star--b" d="M188 286l1 4.5 4.5 1-4.5 1-1 4.5-1-4.5-4.5-1 4.5-1Z" opacity="0.65"/>
+    <path class="lst-star" d="M744 476l0.9 3.8 3.8 0.9-3.8 0.9-0.9 3.8-0.9-3.8-3.8-0.9 3.8-0.9Z" opacity="0.55"/>
+  </g>
+
+  <!-- 3. CELESTIAL ASTROLABE & TIDAL ORBIT GEOMETRY -->
+  <g fill="none">
+    <!-- Subtle vertical meridian axis guiding eye: zenith -> moon -> tear -> sea -->
+    <line x1="450" y1="88" x2="450" y2="152" stroke="#8fb8ff" stroke-width="0.75" stroke-opacity="0.24"/>
+
+    <!-- Fine outer astronomical ring -->
+    <circle cx="450" cy="312" r="224" stroke="url(#lst-orbit-grad)" stroke-width="0.8"/>
+
+    <!-- Inner dotted celestial ring -->
+    <circle cx="450" cy="312" r="184" stroke="#a6caff" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="1.2 11" stroke-linecap="round"/>
+
+    <!-- Clean partial outer arcs kept gracefully inside the header margin -->
+    <path d="M168 358A286 286 0 0 1 256 102" stroke="#85b2ff" stroke-width="0.75" stroke-opacity="0.16"/>
+    <path d="M694 162A286 286 0 0 1 732 374" stroke="#85b2ff" stroke-width="0.75" stroke-opacity="0.16"/>
+
+    <!-- Tilted tidal orbit echoing BrandMark arc -->
+    <ellipse cx="450" cy="312" rx="284" ry="86" stroke="#9ec4ff" stroke-width="0.85" stroke-opacity="0.22" stroke-dasharray="2 10" stroke-linecap="round" transform="rotate(-21 450 312)"/>
+    <path d="M236 426C334 494 522 478 656 368" stroke="#6fa6ff" stroke-width="0.9" stroke-opacity="0.26"/>
+
+    <!-- Cardinal degree ticks on outer ring -->
+    <g stroke="#a8cbff" stroke-width="0.9" stroke-opacity="0.34">
+      <line x1="450" y1="84" x2="450" y2="94"/>
+      <line x1="222" y1="312" x2="232" y2="312"/>
+      <line x1="668" y1="312" x2="678" y2="312"/>
+    </g>
+  </g>
+
+  <!-- Single warm pale-gold celestial pearl on the orbit (subtle nod to BrandMark's gold dot) -->
+  <g>
+    <circle cx="655" cy="369" r="9" fill="#f3d082" opacity="0.22" filter="url(#lst-glow-crisp)"/>
+    <circle cx="655" cy="369" r="3.4" fill="#f7dfa0"/>
+    <circle cx="242" cy="240" r="2.1" fill="#cfe4ff" opacity="0.75"/>
+  </g>
+
+  <!-- 4. THE MOON: LUMINOUS CRESCENT CRADLING THE SHADOWED LUNAR SEA -->
+  <!-- Ambient pearl-cobalt lunar halo -->
+  <circle cx="434" cy="342" r="245" fill="url(#lst-moon-halo)"/>
+
+  <!-- Shadowed lunar sphere (Earthshine) -->
+  <circle cx="450" cy="312" r="134" fill="url(#lst-earthshine)"/>
+
+  <!-- Soft ink-wash Lunar Maria (月海) & delicate latitude arcs inside the shadowed sphere -->
+  <g clip-path="url(#lst-moon-clip)">
+    <g filter="url(#lst-mare-blur)">
+      <path d="M348 242C384 202 456 186 508 214C488 246 478 278 492 312C460 332 398 332 362 300C344 284 338 258 348 242Z" fill="#2952a3" opacity="0.46"/>
+      <path d="M472 292C514 274 562 296 576 340C580 374 552 410 512 422C482 394 462 344 472 292Z" fill="#1e4085" opacity="0.4"/>
+      <ellipse cx="426" cy="366" rx="58" ry="34" fill="#3264c4" opacity="0.24" transform="rotate(-14 426 366)"/>
+      <ellipse cx="516" cy="242" rx="28" ry="20" fill="#2b55a8" opacity="0.28" transform="rotate(18 516 242)"/>
+    </g>
+
+    <!-- Gossamer cartographic meridian curves across the lunar globe -->
+    <g fill="none" stroke="#8ab8ff" stroke-width="0.65" opacity="0.16">
+      <path d="M450 178C398 232 398 392 450 446"/>
+      <path d="M450 178C502 232 502 392 450 446"/>
+      <path d="M316 312C374 286 526 286 584 312"/>
+      <path d="M328 362C382 392 518 392 572 362"/>
+    </g>
+
+    <!-- Delicate earthshine rim stroke around full lunar silhouette -->
+    <circle cx="450" cy="312" r="133.2" fill="none" stroke="#85b5ff" stroke-width="1" opacity="0.28"/>
+  </g>
+
+  <!-- Soft optical bloom behind the bright crescent -->
+  <g mask="url(#lst-crescent-mask)" opacity="0.78">
+    <circle cx="450" cy="312" r="136" fill="#89bcff" filter="url(#lst-glow-wide)"/>
+  </g>
+
+  <!-- Razor-crisp Silver-Pearl Crescent -->
+  <g mask="url(#lst-crescent-mask)">
+    <circle cx="450" cy="312" r="134" fill="url(#lst-crescent-fill)"/>
+    <circle cx="450" cy="312" r="134" fill="url(#lst-cusp-light)"/>
+  </g>
+
+  <!-- Silky liquid-light meniscus gently gathering at the base of the crescent -->
+  <g>
+    <circle cx="450" cy="447" r="13" fill="#c0dcff" opacity="0.4" filter="url(#lst-glow-soft)"/>
+    <path d="M437 444.8C444.5 445.2 448.2 447.6 450 453.5C451.8 447.6 455.5 445.2 463 444.8Z" fill="#f2f7ff" opacity="0.94"/>
+  </g>
+
+  <!-- 5. THE LUNAR SEA (BELOW HORIZON y = 656) -->
+  <g clip-path="url(#lst-sea-clip)">
+    <!-- Soft radial sea-surface radiance (replaces any hard trapezoid edges) -->
+    <ellipse cx="450" cy="740" rx="220" ry="180" fill="url(#lst-sea-radiance)"/>
+
+    <!-- Layered sweeping deep ocean swells -->
+    <path d="M0 706C140 694 282 714 450 702C618 690 760 712 900 698L900 1000L0 1000Z" fill="url(#lst-wave-1)"/>
+    <path d="M0 706C140 694 282 714 450 702C618 690 760 712 900 698" fill="none" stroke="url(#lst-fade-x-soft)" stroke-width="0.9" opacity="0.34"/>
+
+    <path d="M0 764C158 748 308 776 462 760C620 744 756 770 900 752L900 1000L0 1000Z" fill="url(#lst-wave-2)"/>
+    <path d="M0 764C158 748 308 776 462 760C620 744 756 770 900 752" fill="none" stroke="url(#lst-fade-x-soft)" stroke-width="0.85" opacity="0.22"/>
+
+    <path d="M0 834C170 814 328 844 484 826C642 808 772 836 900 818L900 1000L0 1000Z" fill="url(#lst-wave-3)"/>
+    <path d="M0 834C170 814 328 844 484 826C642 808 772 836 900 818" fill="none" stroke="url(#lst-fade-x-soft)" stroke-width="0.8" opacity="0.14"/>
+
+    <!-- Haunting mirrored reflection of the crescent moon shimmering inside the deep water -->
+    <g mask="url(#lst-reflect-fade-mask)">
+      <g transform="translate(0 946) scale(1 -0.44)" opacity="0.36" filter="url(#lst-water-blur)">
+        <circle cx="450" cy="312" r="224" fill="none" stroke="#6da4ff" stroke-width="1.4" opacity="0.35"/>
+        <g mask="url(#lst-reflect-crescent-mask)">
+          <circle cx="450" cy="312" r="134" fill="#a8ceff"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Concentric perspective ripples radiating from tear impact point (450, 662) -->
+    <g fill="none">
+      <!-- Animated expanding pulse waves -->
+      <ellipse class="lst-ripple-wave" cx="450" cy="662" rx="124" ry="9" stroke="url(#lst-fade-x)" stroke-width="1.2"/>
+      <ellipse class="lst-ripple-wave lst-ripple-wave--delayed" cx="450" cy="662" rx="124" ry="9" stroke="url(#lst-fade-x)" stroke-width="1"/>
+
+      <!-- Delicate perspective water rings -->
+      <ellipse cx="450" cy="662" rx="38" ry="2.4" stroke="url(#lst-fade-x)" stroke-width="1.4" opacity="0.94"/>
+      <ellipse cx="450" cy="663" rx="84" ry="5.6" stroke="url(#lst-fade-x)" stroke-width="1.15" opacity="0.64"/>
+      <ellipse cx="450" cy="665" rx="148" ry="10.2" stroke="url(#lst-fade-x)" stroke-width="1" opacity="0.42"/>
+      <ellipse cx="450" cy="668" rx="228" ry="16.5" stroke="url(#lst-fade-x-soft)" stroke-width="0.9" opacity="0.28"/>
+      <ellipse cx="450" cy="671" rx="320" ry="24.5" stroke="url(#lst-fade-x-soft)" stroke-width="0.85" opacity="0.18"/>
+      <ellipse cx="450" cy="675" rx="418" ry="34" stroke="url(#lst-fade-x-soft)" stroke-width="0.75" opacity="0.1"/>
+    </g>
+
+    <!-- Shimmering Moonglade: organic horizontal silver-blue light sparkles dancing on dark water -->
+    <g class="lst-glade-motion" stroke-linecap="round">
+      <!-- Soft luminous underlay -->
+      <g stroke="#7db3ff" opacity="0.38" filter="url(#lst-glow-crisp)">
+        <line x1="416" y1="670" x2="484" y2="670" stroke-width="2.2"/>
+        <line x1="400" y1="681" x2="498" y2="681" stroke-width="1.9"/>
+        <line x1="392" y1="696" x2="508" y2="696" stroke-width="1.7"/>
+        <line x1="406" y1="716" x2="494" y2="716" stroke-width="1.5"/>
+        <line x1="396" y1="742" x2="502" y2="742" stroke-width="1.4"/>
+      </g>
+
+      <!-- Crisp silver & cobalt water sparkles (varied organic widths & gaps) -->
+      <line x1="428" y1="666" x2="472" y2="666" stroke="#ffffff" stroke-width="1.55" opacity="0.94"/>
+      <line x1="406" y1="672" x2="492" y2="672" stroke="#e4f0ff" stroke-width="1.3" opacity="0.78"/>
+      <line x1="382" y1="679" x2="434" y2="679" stroke="#b9d6ff" stroke-width="1.1" opacity="0.48"/>
+      <line x1="444" y1="679" x2="516" y2="679" stroke="#d5e7ff" stroke-width="1.15" opacity="0.68"/>
+      <line x1="412" y1="687" x2="466" y2="687" stroke="#c8e0ff" stroke-width="1.15" opacity="0.62"/>
+      <line x1="478" y1="687" x2="528" y2="687" stroke="#9ec5ff" stroke-width="1" opacity="0.38"/>
+      <line x1="368" y1="696" x2="404" y2="696" stroke="#7fb2ff" stroke-width="0.95" opacity="0.3"/>
+      <line x1="418" y1="696" x2="488" y2="696" stroke="#d9eaff" stroke-width="1.2" opacity="0.62"/>
+      <line x1="396" y1="707" x2="446" y2="707" stroke="#95bfff" stroke-width="1.05" opacity="0.44"/>
+      <line x1="458" y1="707" x2="518" y2="707" stroke="#b7d5ff" stroke-width="1.05" opacity="0.48"/>
+      <line x1="414" y1="719" x2="482" y2="719" stroke="#cfe3ff" stroke-width="1.1" opacity="0.5"/>
+      <line x1="378" y1="732" x2="424" y2="732" stroke="#73a9ff" stroke-width="0.95" opacity="0.3"/>
+      <line x1="436" y1="732" x2="494" y2="732" stroke="#a6cbff" stroke-width="1" opacity="0.42"/>
+      <line x1="410" y1="746" x2="464" y2="746" stroke="#b9d7ff" stroke-width="1" opacity="0.38"/>
+      <line x1="476" y1="746" x2="514" y2="746" stroke="#85b5ff" stroke-width="0.9" opacity="0.28"/>
+      <line x1="398" y1="762" x2="444" y2="762" stroke="#6fa5ff" stroke-width="0.95" opacity="0.28"/>
+      <line x1="456" y1="762" x2="498" y2="762" stroke="#8fbaff" stroke-width="0.95" opacity="0.3"/>
+      <line x1="422" y1="779" x2="474" y2="779" stroke="#88b6ff" stroke-width="0.9" opacity="0.28"/>
+      <line x1="406" y1="798" x2="454" y2="798" stroke="#5c94f5" stroke-width="0.85" opacity="0.22"/>
+      <line x1="466" y1="798" x2="496" y2="798" stroke="#5c94f5" stroke-width="0.85" opacity="0.18"/>
+      <line x1="428" y1="818" x2="470" y2="818" stroke="#4f88ee" stroke-width="0.8" opacity="0.16"/>
+    </g>
+
+    <!-- Bottom scrim so typography floats cleanly over deep midnight -->
+    <rect x="0" y="728" width="900" height="272" fill="url(#lst-bottom-scrim)"/>
+  </g>
+
+  <!-- Razor-crisp luminous horizon line -->
+  <line x1="36" y1="656" x2="864" y2="656" stroke="url(#lst-fade-x)" stroke-width="1.1" opacity="0.76"/>
+
+  <!-- 6. THE SINGLE CRYSTALLINE TEAR OF MOONLIGHT -->
+  <!-- Gossamer filament descending from moon's lower cusp -->
+  <line x1="450" y1="452" x2="450" y2="546" stroke="url(#lst-thread)" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Delicate micro-droplets trailing behind the tear -->
+  <circle cx="450" cy="484" r="2" fill="#edf5ff" opacity="0.86"/>
+  <circle cx="450" cy="510" r="1.3" fill="#bfd9ff" opacity="0.64"/>
+
+  <!-- Subtle anticipation light thread reaching down to the sea impact point -->
+  <line x1="450" y1="596" x2="450" y2="660" stroke="url(#lst-drop-trail)" stroke-width="0.95" stroke-dasharray="2 5" stroke-linecap="round"/>
+
+  <!-- Impact spark where light meets tide -->
+  <ellipse cx="450" cy="662" rx="18" ry="2.2" fill="#e6f2ff" opacity="0.86" filter="url(#lst-glow-crisp)"/>
+  <circle cx="450" cy="662" r="2.2" fill="#ffffff"/>
+
+  <!-- Luminous suspended teardrop (slender, jewel-like, graceful proportions) -->
+  <g class="lst-tear-motion">
+    <!-- Ethereal cobalt-silver aura -->
+    <ellipse class="lst-halo-motion" cx="450" cy="574" rx="28" ry="44" fill="#3c82ff" opacity="0.52" filter="url(#lst-glow-wide)"/>
+    <ellipse cx="450" cy="576" rx="14" ry="22" fill="#a8d0ff" opacity="0.58" filter="url(#lst-glow-soft)"/>
+
+    <!-- Slender crystalline teardrop silhouette -->
+    <path d="M450 544C446.6 555.5 438 567.8 438 579.5C438 588.6 443.4 594.5 450 594.5C456.6 594.5 462 588.6 462 579.5C462 567.8 453.4 555.5 450 544Z" fill="url(#lst-tear-body)"/>
+
+    <!-- Warm luminous inner heart -->
+    <path d="M450 554C447.8 562.5 442.2 571.2 442.2 579.5C442.2 585.8 445.7 590.2 450 590.2C454.3 590.2 457.8 585.8 457.8 579.5C457.8 571.2 452.2 562.5 450 554Z" fill="url(#lst-tear-core)"/>
+
+    <!-- Crisp glass rim & specular highlight -->
+    <path d="M450 544C446.6 555.5 438 567.8 438 579.5C438 588.6 443.4 594.5 450 594.5C456.6 594.5 462 588.6 462 579.5C462 567.8 453.4 555.5 450 544Z" fill="none" stroke="#f0f7ff" stroke-width="1" opacity="0.88"/>
+    <path d="M444.2 574.5C443.6 580.6 445.2 585.8 448.4 588.8" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.92"/>
+    <circle cx="454.2" cy="576.5" r="1.4" fill="#ffffff" opacity="0.72"/>
+  </g>
+
+  <!-- 7. EDITORIAL ART-PRINT FRAME & TYPOGRAPHY -->
+  <!-- Archival hairline inner border & corner registration marks -->
+  <g fill="none" stroke="#9ec3ff">
+    <rect x="36" y="36" width="828" height="928" rx="8" stroke-width="0.75" stroke-opacity="0.16"/>
+    <!-- Delicate corner registration ticks -->
+    <path d="M36 52V36H52 M848 36H864V52 M36 948V964H52 M848 964H864V948" stroke-width="1.1" stroke-opacity="0.42"/>
+  </g>
+
+  <!-- Top metadata bar -->
+  <g font-family="'JetBrains Mono Variable','JetBrains Mono','Consolas',monospace" font-size="11" font-weight="500" letter-spacing="3.2" fill="#8fb6eb">
+    <text x="64" y="70">LUNAR SEA · ORIGINAL EDITION</text>
+    <text x="836" y="70" text-anchor="end">NO. 01 / MMXXVI</text>
+  </g>
+  <line x1="64" y1="84" x2="292" y2="84" stroke="#8fb6eb" stroke-width="0.75" stroke-opacity="0.24"/>
+  <line x1="678" y1="84" x2="836" y2="84" stroke="#8fb6eb" stroke-width="0.75" stroke-opacity="0.24"/>
+
+  <!-- Subtle celestial side coordinates -->
+  <g font-family="'JetBrains Mono Variable','JetBrains Mono','Consolas',monospace" font-size="9.5" letter-spacing="2.6" fill="#6f96cc" opacity="0.46">
+    <text x="64" y="644">MARE TRANQUILLITATIS</text>
+    <text x="836" y="644" text-anchor="end">34°N · TIDE 01</text>
+  </g>
+
+  <!-- Bottom Left: Main Title Lockup -->
+  <g>
+    <circle cx="68" cy="816" r="2.6" fill="#3c82ff"/>
+    <text x="82" y="820" font-family="'JetBrains Mono Variable','JetBrains Mono','Consolas',monospace" font-size="12" font-weight="500" letter-spacing="5.2" fill="#8bb7f5">TEARS OF THE LUNAR SEA</text>
+
+    <text x="62" y="894" font-family="'Noto Serif SC Variable','Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="72" font-weight="400" letter-spacing="12" fill="#f3f7ff">月海之泪</text>
+
+    <line x1="66" y1="922" x2="104" y2="922" stroke="#3c82ff" stroke-width="1.2" opacity="0.82"/>
+    <text x="118" y="926" font-family="'JetBrains Mono Variable','Noto Sans SC Variable',sans-serif" font-size="10.5" letter-spacing="2.8" fill="#6f8fbc">月海原创主题视觉</text>
+  </g>
+
+  <!-- Bottom Right: Poetic Epigraph -->
+  <g>
+    <line x1="636" y1="836" x2="636" y2="914" stroke="#8fb6eb" stroke-width="0.75" stroke-opacity="0.24"/>
+    <g font-family="'Noto Serif SC Variable','Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="16" font-weight="300" fill="#c7dbf7" text-anchor="end" letter-spacing="2.2" opacity="0.88">
+      <text x="836" y="850">潮汐退去的时候，</text>
+      <text x="836" y="879">月亮把最后一滴光，</text>
+      <text x="836" y="908">还给了海。</text>
+    </g>
+  </g>
+
+  <!-- 8. FINE ARCHIVAL FILM GRAIN -->
+  <rect width="900" height="1000" filter="url(#lst-grain)" opacity="0.036" style="pointer-events:none"/>
+</svg>
