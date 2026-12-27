@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Hls from 'hls.js'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
@@ -80,6 +81,7 @@ const subtitleCache = new Map<number, SubtitleCue[]>()
 
 let loadRequestId = 0
 let sourceToken = 0
+let hlsInstance: Hls | null = null
 let subtitleRequest = 0
 let pendingResumeSeconds = 0
 let pendingAutoplay = false
@@ -434,6 +436,20 @@ function decodeVttText(text: string): string {
     .replace(/&amp;/g, '&')
 }
 
+function destroyHls(): void {
+  if (hlsInstance) {
+    hlsInstance.destroy()
+    hlsInstance = null
+  }
+}
+
+function isHlsSource(url: string, mimeType?: string | null): boolean {
+  const mime = (mimeType ?? '').toLowerCase()
+  if (mime.includes('mpegurl') || mime.includes('m3u8')) return true
+  const pathPart = url.split('?', 1)[0]?.toLowerCase() ?? ''
+  return pathPart.endsWith('.m3u8')
+}
+
 function resetPlaybackUi(): void {
   playing.value = false
   currentTime.value = 0
@@ -468,14 +484,62 @@ async function loadEpisodeSource(episode: PlaybackEpisode, autoplay: boolean): P
     return
   }
   video.pause()
+  destroyHls()
+  video.removeAttribute('src')
   const resumeAt = await findResumePosition(episode)
   if (token !== sourceToken) return
   pendingResumeSeconds = resumeAt
-  video.src = source.streamUrl || getVideoStreamUrl(source.id)
+  const streamUrl = source.streamUrl || getVideoStreamUrl(source.id)
   video.playbackRate = playbackRate.value
   video.volume = volume.value
   video.muted = muted.value
-  video.load()
+
+  if (isHlsSource(streamUrl, source.mimeType)) {
+    if (Hls.isSupported()) {
+      const hls = new Hls({
+        enableWorker: true,
+        maxBufferLength: 18,
+        maxMaxBufferLength: 30,
+        maxBufferSize: 30 * 1000 * 1000,
+        startPosition: resumeAt > 0 ? resumeAt : -1,
+      })
+      hlsInstance = hls
+      let recoveredNetwork = false
+      let recoveredMedia = false
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (!data.fatal || token !== sourceToken) return
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !recoveredNetwork) {
+          recoveredNetwork = true
+          hls.startLoad()
+          return
+        }
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !recoveredMedia) {
+          recoveredMedia = true
+          hls.recoverMediaError()
+          return
+        }
+        destroyHls()
+        isBuffering.value = false
+        playing.value = false
+        videoError.value =
+          data.response?.code === 404
+            ? '视频切片尚未同步到云端，请稍后再试。'
+            : 'HLS 视频流加载失败，请检查网络后重试。'
+      })
+      hls.loadSource(streamUrl)
+      hls.attachMedia(video)
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = streamUrl
+      video.load()
+    } else {
+      isBuffering.value = false
+      videoError.value = '当前浏览器不支持 HLS 视频播放，请更换新版 Chrome、Edge 或 Safari。'
+      return
+    }
+  } else {
+    video.src = streamUrl
+    video.load()
+  }
   updateActiveCues()
 }
 
@@ -917,6 +981,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   persistProgress(true)
+  destroyHls()
   clearHideTimer()
   clearResumeNotice()
   stopAutoNext()

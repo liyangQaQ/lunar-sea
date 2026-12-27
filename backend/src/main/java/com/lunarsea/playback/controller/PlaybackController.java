@@ -32,6 +32,11 @@ public class PlaybackController {
         return playbackService.streamVideo(videoId, headers);
     }
 
+    @GetMapping("/playback/videos/{videoId}/hls/{fileName}")
+    public ResponseEntity<byte[]> hlsAsset(@PathVariable Long videoId, @PathVariable String fileName) {
+        return playbackService.getHlsAsset(videoId, fileName);
+    }
+
     @GetMapping("/playback/subtitles/{subtitleId}/vtt")
     public ResponseEntity<String> subtitle(@PathVariable Long subtitleId) {
         return playbackService.getSubtitle(subtitleId);

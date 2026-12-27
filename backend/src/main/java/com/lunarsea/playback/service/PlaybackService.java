@@ -117,7 +117,8 @@ public class PlaybackService {
                                         video.getVideoCodec(),
                                         video.getAudioCodec(),
                                         video.isDefaultSource(),
-                                        storageUrlResolver.resolvePublicUrl(video.getFilePath(), null)))
+                                        video.getMimeType(),
+                                        resolveVideoStreamUrl(video)))
                                 .toList(),
                         subtitles.getOrDefault(episode.getId(), List.of())
                                 .stream()
@@ -129,6 +130,54 @@ public class PlaybackService {
                                 .toList()))
                 .toList();
         return new PlaybackResponse(work, responses);
+    }
+
+    private String resolveVideoStreamUrl(EpisodeVideo video) {
+        String cloudUrl = storageUrlResolver.resolvePublicUrl(video.getFilePath(), null);
+        if (cloudUrl != null) {
+            return cloudUrl;
+        }
+        String filePath = video.getFilePath();
+        if (filePath != null && filePath.toLowerCase(Locale.ROOT).endsWith(".m3u8")) {
+            return "/api/v1/playback/videos/" + video.getId() + "/hls/index.m3u8";
+        }
+        return null;
+    }
+
+    public ResponseEntity<byte[]> getHlsAsset(Long videoId, String fileName) {
+        if (fileName == null || !fileName.matches("^[A-Za-z0-9._-]+\\.(m3u8|ts|m4s|mp4)$")) {
+            throw new ResourceNotFoundException("没有找到这个视频切片");
+        }
+        EpisodeVideo video = videoRepository.findById(videoId)
+                .orElseThrow(() -> new ResourceNotFoundException("没有找到这个视频源"));
+        String filePath = video.getFilePath();
+        if (filePath == null || !filePath.toLowerCase(Locale.ROOT).endsWith(".m3u8")) {
+            throw new ResourceNotFoundException("该片源不是 HLS 切片格式");
+        }
+        String normalized = filePath.replace('\\', '/');
+        int slash = normalized.lastIndexOf('/');
+        String relativeAsset = (slash >= 0 ? normalized.substring(0, slash + 1) : "") + fileName;
+        String cloudUrl = storageUrlResolver.resolvePublicUrl(relativeAsset, null);
+        if (cloudUrl != null) {
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .location(URI.create(cloudUrl))
+                    .build();
+        }
+        Path path = mediaStorage.resolveExisting(relativeAsset);
+        MediaType contentType = fileName.endsWith(".m3u8")
+                ? MediaType.parseMediaType("application/vnd.apple.mpegurl")
+                : MediaType.parseMediaType("video/mp2t");
+        String cacheControl = fileName.endsWith(".m3u8")
+                ? "public, max-age=300"
+                : "public, max-age=31536000, immutable";
+        try {
+            return ResponseEntity.ok()
+                    .contentType(contentType)
+                    .header(HttpHeaders.CACHE_CONTROL, cacheControl)
+                    .body(Files.readAllBytes(path));
+        } catch (IOException exception) {
+            throw new ResourceNotFoundException("没有找到这个视频切片");
+        }
     }
 
     public ResponseEntity<StreamingResponseBody> streamVideo(Long videoId, HttpHeaders requestHeaders) {

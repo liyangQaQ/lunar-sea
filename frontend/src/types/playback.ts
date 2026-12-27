@@ -8,6 +8,7 @@ export interface PlaybackVideoSource {
   videoCodec: string | null
   audioCodec: string | null
   defaultSource: boolean
+  mimeType?: string | null
   streamUrl?: string | null
 }
 

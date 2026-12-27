@@ -48,7 +48,7 @@ PYDEPS_DIR = REPO_ROOT / ".cache" / "pydeps"
 if PYDEPS_DIR.is_dir() and str(PYDEPS_DIR) not in sys.path:
     sys.path.insert(0, str(PYDEPS_DIR))
 
-ALL_GROUPS = ("gallery", "books", "covers", "thumbnails", "subtitles", "videos")
+ALL_GROUPS = ("gallery", "books", "covers", "thumbnails", "subtitles", "hls", "videos")
 IGNORED_FILENAMES = {".ds_store", "thumbs.db", "desktop.ini"}
 IGNORED_SUFFIXES = {".qkdownloading", ".part", ".tmp", ".crdownload"}
 
@@ -62,6 +62,8 @@ CONTENT_TYPES = {
     ".mp4": "video/mp4",
     ".m4v": "video/mp4",
     ".webm": "video/webm",
+    ".m3u8": "application/vnd.apple.mpegurl; charset=utf-8",
+    ".ts": "video/mp2t",
     ".vtt": "text/vtt; charset=utf-8",
     ".srt": "text/plain; charset=utf-8",
     ".ass": "text/plain; charset=utf-8",
@@ -74,6 +76,7 @@ CACHE_CONTROL_BY_GROUP = {
     "covers": "public, max-age=604800",
     "thumbnails": "public, max-age=604800",
     "subtitles": "public, max-age=86400",
+    "hls": "public, max-age=31536000, immutable",
     "videos": "public, max-age=604800",
 }
 
@@ -170,6 +173,9 @@ def build_group_mappings(media_root: Path, gallery_dir: Path) -> dict[str, list[
             (media_root / "subtitles", "subtitles"),
             (media_root / "makeine" / "subtitles", "makeine/subtitles"),
         ],
+        "hls": [
+            (media_root / "hls", "hls"),
+        ],
         "videos": [
             (media_root / "library", "library"),
             (media_root / "makeine" / "videos", "makeine/videos"),
@@ -199,6 +205,8 @@ def scan_items(
                 cache_control = CACHE_CONTROL_BY_GROUP[group]
                 if group == "books" and object_key.startswith("books/illustrations/"):
                     cache_control = "public, max-age=31536000, immutable"
+                elif group == "hls" and file_path.suffix.lower() == ".m3u8":
+                    cache_control = "public, max-age=86400"
                 items.append(
                     SyncItem(
                         group=group,
@@ -266,7 +274,9 @@ def create_s3_client(
         "signature_version": "s3v4",
         "s3": {"addressing_style": "virtual"},
         "max_pool_connections": max(16, workers * 2),
-        "retries": {"max_attempts": 5, "mode": "standard"},
+        "connect_timeout": 30,
+        "read_timeout": 180,
+        "retries": {"max_attempts": 8, "mode": "standard"},
     }
     if not use_proxy:
         config_kwargs["proxies"] = {}
@@ -344,7 +354,24 @@ def main() -> int:
         "--workers",
         type=int,
         default=8,
-        help="并发上传线程数（默认 8；传大视频时可设为 2~4）",
+        help="并发上传文件数（默认 8；传大视频建议设为 1）",
+    )
+    parser.add_argument(
+        "--part-concurrency",
+        type=int,
+        default=2,
+        help="单文件分片并发数（默认 2；上行宽带 <= 2MB/s 建议设为 1 防止分片超时）",
+    )
+    parser.add_argument(
+        "--chunk-mb",
+        type=int,
+        default=8,
+        help="分片大小 MB（默认 8，最小 5；慢速上行建议设为 5）",
+    )
+    parser.add_argument(
+        "--smallest-first",
+        action="store_true",
+        help="按文件从小到大排序上传（优先传完小体积剧集）",
     )
     parser.add_argument(
         "--env-file",
@@ -419,15 +446,17 @@ def main() -> int:
         return 2
 
     workers = max(1, min(args.workers, 32))
+    part_concurrency = max(1, min(args.part_concurrency, 8))
+    chunk_bytes = max(5, args.chunk_mb) * 1024 * 1024
     client = create_s3_client(endpoint, region, access_key, secret_key, workers, args.use_proxy)
 
     from boto3.s3.transfer import TransferConfig
 
     transfer_config = TransferConfig(
-        multipart_threshold=16 * 1024 * 1024,
-        multipart_chunksize=16 * 1024 * 1024,
-        max_concurrency=4,
-        use_threads=True,
+        multipart_threshold=chunk_bytes,
+        multipart_chunksize=chunk_bytes,
+        max_concurrency=part_concurrency,
+        use_threads=part_concurrency > 1,
     )
 
     remote_sizes: dict[str, int] = {}
@@ -446,6 +475,9 @@ def main() -> int:
         else:
             to_upload.append(item)
 
+    if args.smallest_first:
+        to_upload.sort(key=lambda item: (item.size, item.object_key))
+
     upload_total_bytes = sum(i.size for i in to_upload)
     print(
         f"准备上传 {len(to_upload)} 个文件（{format_bytes(upload_total_bytes)}），"
@@ -461,19 +493,99 @@ def main() -> int:
     failed: list[tuple[str, str]] = []
     started_at = time.monotonic()
 
-    def upload_one(item: SyncItem) -> None:
-        nonlocal done_count, uploaded_bytes
-        extra_args = {
-            "ContentType": item.content_type,
-            "CacheControl": item.cache_control,
-        }
-        client.upload_file(
-            Filename=str(item.local_path),
+    def upload_file_direct(item: SyncItem) -> None:
+        """Upload using explicit PutObject or Multipart Upload with exact Content-Length.
+
+        Avoids boto3/s3transfer >= 1.36 chunked-stream MissingContentLength errors on
+        Tencent Cloud COS, and retries individual parts on transient network glitches.
+        """
+        file_started = time.monotonic()
+        file_sent = 0
+        next_report = 50 * 1024 * 1024
+
+        def report_progress(delta: int) -> None:
+            nonlocal file_sent, next_report
+            file_sent += delta
+            if item.size >= 50 * 1024 * 1024 and file_sent >= next_report:
+                next_report += 50 * 1024 * 1024
+                dt = max(0.001, time.monotonic() - file_started)
+                pct = min(100.0, file_sent * 100.0 / item.size)
+                spd = (file_sent / (1024 * 1024)) / dt
+                print(
+                    f"  [进度] {item.object_key}: {format_bytes(file_sent)} / "
+                    f"{format_bytes(item.size)} ({pct:.1f}%, {spd:.2f} MB/s)"
+                )
+
+        if item.size <= chunk_bytes:
+            data = item.local_path.read_bytes()
+            client.put_object(
+                Bucket=bucket,
+                Key=item.object_key,
+                Body=data,
+                ContentLength=len(data),
+                ContentType=item.content_type,
+                CacheControl=item.cache_control,
+            )
+            return
+
+        mpu = client.create_multipart_upload(
             Bucket=bucket,
             Key=item.object_key,
-            ExtraArgs=extra_args,
-            Config=transfer_config,
+            ContentType=item.content_type,
+            CacheControl=item.cache_control,
         )
+        upload_id = mpu["UploadId"]
+        parts: list[dict[str, object]] = []
+        try:
+            with item.local_path.open("rb") as fh:
+                part_num = 0
+                while True:
+                    chunk = fh.read(chunk_bytes)
+                    if not chunk:
+                        break
+                    part_num += 1
+                    last_exc: Exception | None = None
+                    for attempt in range(1, 7):
+                        try:
+                            resp = client.upload_part(
+                                Bucket=bucket,
+                                Key=item.object_key,
+                                UploadId=upload_id,
+                                PartNumber=part_num,
+                                Body=chunk,
+                                ContentLength=len(chunk),
+                            )
+                            parts.append({"PartNumber": part_num, "ETag": resp["ETag"]})
+                            report_progress(len(chunk))
+                            last_exc = None
+                            break
+                        except Exception as exc:  # noqa: BLE001
+                            last_exc = exc
+                            if attempt < 6:
+                                time.sleep(min(15, attempt * 2))
+                    if last_exc is not None:
+                        raise last_exc
+
+            client.complete_multipart_upload(
+                Bucket=bucket,
+                Key=item.object_key,
+                UploadId=upload_id,
+                MultipartUpload={"Parts": parts},
+            )
+        except Exception:
+            try:
+                client.abort_multipart_upload(
+                    Bucket=bucket,
+                    Key=item.object_key,
+                    UploadId=upload_id,
+                )
+            except Exception:  # noqa: BLE001
+                pass
+            raise
+
+    def upload_one(item: SyncItem) -> None:
+        nonlocal done_count, uploaded_bytes
+        upload_file_direct(item)
         with lock:
             done_count += 1
             uploaded_bytes += item.size

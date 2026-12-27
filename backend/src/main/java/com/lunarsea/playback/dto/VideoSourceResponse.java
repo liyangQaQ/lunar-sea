@@ -8,6 +8,7 @@ public record VideoSourceResponse(
         String videoCodec,
         String audioCodec,
         boolean defaultSource,
+        String mimeType,
         String streamUrl
 ) {
 }
