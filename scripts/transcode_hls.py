@@ -147,6 +147,10 @@ def build_ffmpeg_cmd(
         "-loglevel",
         "warning",
         "-y",
+    ]
+    if encoder == "h264_nvenc":
+        cmd.extend(["-hwaccel", "auto"])
+    cmd.extend([
         "-i",
         str(src),
         "-map",
@@ -155,11 +159,11 @@ def build_ffmpeg_cmd(
         "0:a:0?",
         "-vf",
         vf,
-    ]
+    ])
     if encoder == "h264_nvenc":
         cmd.extend([
             "-c:v", "h264_nvenc",
-            "-preset", "p5",
+            "-preset", "p4",
             "-rc", "vbr",
             "-cq", str(cq),
             "-b:v", "0",
@@ -232,8 +236,8 @@ def main() -> int:
     parser.add_argument("--media-root", type=Path, default=DEFAULT_MEDIA_ROOT)
     parser.add_argument("--ffmpeg", type=Path, default=DEFAULT_FFMPEG)
     parser.add_argument("--encoder", choices=("auto", "h264_nvenc", "libx264"), default="auto")
-    parser.add_argument("--cq", type=int, default=26, help="Quality level (NVENC CQ / x264 CRF, default 26)")
-    parser.add_argument("--maxrate", type=int, default=3200, help="Max video bitrate in kbps (default 3200)")
+    parser.add_argument("--cq", type=int, default=30, help="Quality level (NVENC CQ / x264 CRF, default 30)")
+    parser.add_argument("--maxrate", type=int, default=2000, help="Max video bitrate in kbps (default 2000)")
     parser.add_argument("--hls-time", type=int, default=6, help="Segment duration in seconds (default 6)")
     parser.add_argument("--slug", type=str, default="", help="Only transcode matching work slug substring")
     parser.add_argument("--force", action="store_true", help="Re-encode even if index.m3u8 is already complete")
