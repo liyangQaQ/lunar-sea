@@ -3,11 +3,23 @@
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /workspace
 
-COPY pom.xml .
-RUN mvn -B -ntp dependency:go-offline
+# Use Aliyun Maven mirror for fast builds in mainland China while falling back to Central.
+RUN mkdir -p /root/.m2 && printf '%s\n' \
+  '<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">' \
+  '  <mirrors>' \
+  '    <mirror>' \
+  '      <id>aliyun-public</id>' \
+  '      <mirrorOf>central</mirrorOf>' \
+  '      <name>Aliyun Public Maven Mirror</name>' \
+  '      <url>https://maven.aliyun.com/repository/public</url>' \
+  '    </mirror>' \
+  '  </mirrors>' \
+  '</settings>' > /root/.m2/settings.xml
 
+COPY pom.xml .
 COPY src ./src
-RUN mvn -B -ntp -DskipTests package
+RUN --mount=type=cache,target=/root/.m2/repository \
+    mvn -B -ntp -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app

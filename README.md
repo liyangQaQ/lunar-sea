@@ -63,7 +63,8 @@
 - 管理员资源管理（V13）：账号页为管理员提供「图库管理」「资源管理」两个入口。`/admin/resources` 的「添加影视资源」支持电影（单个视频文件）与电视剧 / 番剧（剧集文件夹）：服务端扫描完整视频、读取时长 / 分辨率 / 编码、选择中文或 AAC 音轨，使用本机 ffmpeg 转封装 MP4，生成竖版封面与 16:9 缩略图，自动读取并转码外挂字幕（SRT 自动识别 UTF-8 / UTF-16 / GB18030，单语 ASS 自动回退全部 Dialogue），写入作品 / 剧集 / 片源 / 字幕表并立即可播；影片默认写入 `E:/lunar-sea-media`（可通过 `MEDIA_ROOT` 覆盖）。「添加小说资源」上传 EPUB / TXT / AZW3 / PDF（≤120MB），交给现有 Python 导入器解析章节、封面与插图并写进阅海。前端表单只对 `ADMIN` 可见，后端 `/api/v1/admin/media/**` 同样强制校验角色。详见 [管理员资源管理文档](docs/media-admin.md)。
 - 图片库（V9/V10 历史结构，V12 本地导入，V13 管理员）：顶部导航「图库」——从 `C:\Users\liyang\Pictures\shaft` 导入 **981 幅**本地插画，按画面主色分为绯红 345 / 琥珀 156 / 青绿 49 / 靛蓝 220 / 墨白 211 五间展室；每幅有长边 1800 px 的 WebP 展示图与 520 px 的 WebP 缩略图。支持色彩展室 / 画幅 / 关键词（标题、原文件名、编号）/ 精选筛选、策展顺序 / 最近入藏 / 标题三种排序、5–1 列响应式瀑布流、每页 48 幅的自动连续加载与手动继续按钮、可键盘操作的灯箱、真实文件档案、5 色取色卡、保存展示图与离线演示降级。**只有管理员账号**可见「添加图片 / 管理图片」：登录后直接多选上传 JPG / PNG / GIF / WebP（≤40MB/张），进入管理模式逐张删除并二次确认；后端始终校验持久化角色，普通用户与游客调用管理接口返回 403 / 401。导入脚本仍只读扫描，管理员操作才会写入或移出原图目录。详见 [图片库文档](docs/gallery.md#管理员图库管理v13)。
 - 阅海本地阅读（V11）：`/books` 书房首页（本期主推、继续阅读、门类筛选、搜索与排序）、`/books/:slug` 书籍详情与可搜索目录、`/read/:slug/:chapter?` 纸质文库本阅读页；120 本本机小说已导入，共约 3.1 万章。阅读模式有自动（宽屏双页 / 窄屏单页）、双页、单页与长卷竖读；可调书本大小 60–100%、字号、行距、字体与四种书桌纸色，支持鼠标滚轮翻页、键盘 / 触屏翻页、竖读向下滚动、章扉页与整页插图、字符加权进度、本地与账号续读。详见 [阅读文档](docs/reading.md)。
-- 接口测试：37 个集成测试覆盖 Flyway、JPA/JSONB 查询、HTTP 响应约定、账号生命周期与角色、私人日记权限 / 导入开关 / 去重、Range 视频流、字幕转换、观看进度、图库筛选与分页、管理员图库上传 / 删除、管理员影视导入（真实 ffmpeg 转封装 / 字幕 / 封面缩略图）与管理小说上传、阅读目录 / 章节 / 插图 / 进度、错误处理、CORS 与健康检查。
+- 云端对象存储（V16，兼容腾讯云 COS / 阿里云 OSS / Cloudflare R2 / AWS S3 / MinIO）：默认 `STORAGE_TYPE=local` 保持本机磁盘模式无感运行；配置 `STORAGE_TYPE=s3` 后自动切换为云端对象存储模式——通过 AWS SDK v2 支持**用户头像预签名直传 COS**（不经过业务服务器带宽，含上传校验、资料修改保留 `avatar_key` 与旧头像清理）、**管理员图库上传 / 删除同步 COS**、**视频直连 COS 播放与 302 跳转**、**云端字幕读取转 WebVTT**，以及封面 / 缩略图 / 图库 / 书封与书内插图自动解析为 COS 地址。
+- 接口测试：45 个单元测试与集成测试覆盖 Flyway、JPA/JSONB 查询、HTTP 响应约定、账号生命周期与角色、私人日记权限 / 导入开关 / 去重、Range 视频流、字幕转换、观看进度、图库筛选与分页、管理员图库上传 / 删除、管理员影视导入（真实 ffmpeg 转封装 / 字幕 / 封面缩略图）与管理小说上传、阅读目录 / 章节 / 插图 / 进度、对象存储预签名 / 云端头像 / 云端图库 / 云端播放与字幕、错误处理、CORS 与健康检查。
 
 **本阶段不包含**
 
@@ -85,7 +86,8 @@
 | 后端框架 | Spring Boot | 4.2.1（Spring MVC、Actuator） |
 | 数据访问 | Spring Data JPA + Hibernate | 7.x，`ddl-auto: validate` |
 | 数据库 | PostgreSQL | 16+，JSONB 存储媒介扩展字段 |
-| 数据库迁移 | Flyway | V1 结构、V2 基础种子、V3 类型约束、V5 电视剧种子、V6 账号与会话表、V7 收藏表 / 搜索索引 / 约束、V8 剧集 / 视频源 / 字幕 / 观看进度、V9 图库结构、V10 历史占位图库种子、V11 藏书 / 章节 / 阅读进度、V12 本地图库导入（扩展文件元数据列）、V13 用户角色（现有唯一账号设为 ADMIN）、V14 移除漫画目录、V15 私人日记 |
+| 数据库迁移 | Flyway | V1 结构、V2 基础种子、V3 类型约束、V5 电视剧种子、V6 账号与会话表、V7 收藏表 / 搜索索引 / 约束、V8 剧集 / 视频源 / 字幕 / 观看进度、V9 图库结构、V10 历史占位图库种子、V11 藏书 / 章节 / 阅读进度、V12 本地图库导入（扩展文件元数据列）、V13 用户角色（现有唯一账号设为 ADMIN）、V14 移除漫画目录、V15 私人日记、V16 对象存储 key 列与 `media_objects` |
+| 对象存储 | AWS SDK v2 S3 | `2.29.52`（`url-connection-client`），兼容腾讯云 COS / 阿里云 OSS / R2 / S3 / MinIO；支持预签名直传与云端读写 |
 | 测试 | JUnit 6 + AssertJ + Embedded PostgreSQL | 不依赖本机数据库或 Docker |
 | 前端框架 | Vue 3 | Composition API + `<script setup>` + TypeScript |
 | 构建工具 | Vite | 8.x |
@@ -113,7 +115,8 @@ lunar-sea/
 │       │   │   ├── LunarSeaApplication.java
 │       │   │   ├── common/
 │       │   │   │   ├── api/              # ApiResponse、PageResponse
-│       │   │   │   └── exception/        # 业务异常与全局异常处理
+│       │   │   │   ├── exception/        # 业务异常与全局异常处理
+│       │   │   │   └── storage/          # StorageProperties、StorageUrlResolver、ObjectStorageService、S3ObjectStorageService
 │       │   │   ├── config/               # CORS 配置
 │       │   │   ├── account/              # 账号、会话与 Bearer 鉴权
 │       │   │   ├── playback/             # 剧集、视频源、字幕转换、观看进度与 Range 流
@@ -139,8 +142,12 @@ lunar-sea/
 │       │           ├── V10__seed_gallery.sql           # 历史占位展：6 个展室 × 4 幅生成图（不再使用）
 │       │           ├── V11__create_reading_library.sql # 藏书 / 章节 / 阅读进度
 │       │           ├── V12__import_local_gallery.sql   # 本地图库：新增文件元数据列并导入 5 室 981 幅
-│       │           └── V13__add_user_role.sql          # users.role（USER/ADMIN），现有账号 liyang 设为 ADMIN
+│       │           ├── V13__add_user_role.sql          # users.role（USER/ADMIN），现有账号 liyang 设为 ADMIN
+│       │           ├── V14__remove_manga_catalog.sql   # 移除漫画目录类型
+│       │           ├── V15__create_diary_entries.sql   # 私人日记表
+│       │           └── V16__prepare_object_storage.sql # 对象存储 key 字段与 media_objects 表
 │       └── test/java/com/lunarsea/
+│           ├── common/storage/           # StorageUrlResolverTest、S3ObjectStorageServiceTest、CloudStorageIntegrationTest
 │           ├── content/ContentCatalogIntegrationTest.java
 │           ├── account/AccountIntegrationTest.java
 │           ├── playback/PlaybackIntegrationTest.java
@@ -316,6 +323,13 @@ npm run dev
 | `DB_PASSWORD` | `lunar_sea` | 数据库密码 |
 | `SERVER_PORT` | `8080` | HTTP 端口 |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | 允许跨域访问 API 的前端来源，逗号分隔 |
+| `STORAGE_TYPE` | `local` | 存储模式：`local`（本机磁盘，默认）或 `s3`（兼容腾讯云 COS / OSS / R2 / S3 / MinIO） |
+| `STORAGE_PUBLIC_BASE_URL` | 空 | 对象存储或 CDN 公开访问基址（如 `https://<bucket>.cos.<region>.myqcloud.com`），配置后自动解析图片、封面、插图与视频链接 |
+| `S3_ENDPOINT` | 空 | S3 兼容端点（腾讯云 COS 为 `https://cos.<region>.myqcloud.com`）；`STORAGE_TYPE=s3` 时必填 |
+| `S3_REGION` | `auto` | 存储桶地域（腾讯云 COS 如 `ap-guangzhou`） |
+| `S3_BUCKET` | 空 | 对象存储桶名称（如 `liyang-1556817663`）；`STORAGE_TYPE=s3` 时必填 |
+| `S3_ACCESS_KEY` | 空 | 访问密钥 ID（腾讯云为 `SecretId`）；`STORAGE_TYPE=s3` 时必填，勿提交至 Git |
+| `S3_SECRET_KEY` | 空 | 访问密钥 Key（腾讯云为 `SecretKey`）；`STORAGE_TYPE=s3` 时必填，勿提交至 Git |
 | `MEDIA_ROOT` | `E:/lunar-sea-media` | 视频、字幕、缩略图、封面与小说派生图的根目录；数据库中保存相对路径。已将 D 盘旧媒体根（books / makeine）复制到 E 盘 |
 | `FFMPEG_PATH` | `D:/JianyingPro/11.6.0.14552/ffmpeg.exe` | 管理员添加影视资源时调用的本机 ffmpeg（探测、转封装、抽帧） |
 | `NOVEL_PYTHON` | `D:/python_version/python3.14.6/python.exe` | 管理员上传小说时调用的 Python 解释器（需可导入 `scripts/requirements-reading.txt` 依赖） |
@@ -335,7 +349,27 @@ npm run dev
 
 ### Docker Compose
 
-见根目录 [.env.example](.env.example)：`POSTGRES_DB`、`POSTGRES_USER`、`POSTGRES_PASSWORD`、`POSTGRES_PORT`、`BACKEND_PORT`、`FRONTEND_PORT`、`CORS_ALLOWED_ORIGINS`。
+见根目录 [.env.example](.env.example)：`POSTGRES_DB`、`POSTGRES_USER`、`POSTGRES_PASSWORD`、`POSTGRES_PORT`、`BACKEND_PORT`、`FRONTEND_PORT`、`CORS_ALLOWED_ORIGINS`，以及可选的云端对象存储变量 `STORAGE_TYPE`、`STORAGE_PUBLIC_BASE_URL`、`S3_ENDPOINT`、`S3_REGION`、`S3_BUCKET`、`S3_ACCESS_KEY`、`S3_SECRET_KEY`。
+
+### 接入腾讯云 COS（云端对象存储部署）
+
+适合小带宽云服务器（如 3Mbps）：静态图片、封面、书内插图、用户头像与视频直接走腾讯云 COS，不占用业务服务器带宽。
+
+1. **存储桶权限**：在腾讯云 COS 控制台将存储桶访问权限设为 **公有读私有写**（公开资源可读，写入需签名鉴权）。
+2. **CORS 跨域规则**：在存储桶 **安全管理 → 跨域访问 CORS 设置** 添加规则——来源 `Origin` 填前端访问地址（或调试期填 `*`）、方法勾选 `GET` / `PUT` / `POST` / `HEAD`、`Allow-Headers` 填 `*`、`Expose-Headers` 填 `ETag`（头像前端直传需要 `PUT`）。
+3. **环境变量**：在服务器 `.env` 中填入：
+
+```env
+STORAGE_TYPE=s3
+STORAGE_PUBLIC_BASE_URL=https://<bucket>.cos.<region>.myqcloud.com
+S3_ENDPOINT=https://cos.<region>.myqcloud.com
+S3_REGION=ap-guangzhou
+S3_BUCKET=<bucket>
+S3_ACCESS_KEY=<SecretId>
+S3_SECRET_KEY=<SecretKey>
+```
+
+配置完成后重新启动服务（如 `docker compose up -d --build`）：头像上传会自动走预签名直传 COS，管理员图库上传/删除会同步 COS，播放器也会直接从 COS 拉取视频流。
 
 ---
 
@@ -367,11 +401,13 @@ npm run dev
 | GET | `/api/v1/auth/me` | 当前账号信息（需认证） |
 | POST | `/api/v1/auth/logout` | 注销当前会话（需认证） |
 | PUT | `/api/v1/account/profile` | 更新昵称、用户名、简介、头像与头像底色 |
+| POST | `/api/v1/account/avatar/presign` | 申请头像预签名直传 URL（`s3` 模式下返回 `enabled: true` 与临时 PUT 地址；`local` 模式返回 `enabled: false`） |
+| PUT | `/api/v1/account/avatar` | 单独更新头像（支持云端 `avatarKey`、data URL 或 `https` 地址）与头像底色 |
 | PUT | `/api/v1/account/preferences` | 更新频道偏好、通知与减少动效设置 |
 | POST | `/api/v1/account/password` | 修改密码并注销其他会话 |
-| GET | `/api/v1/works/{slug}/playback` | 播放页数据：作品详情、剧集、视频源与字幕轨 |
-| GET | `/api/v1/playback/videos/{id}/stream` | 视频流，支持 HTTP Range / 206 |
-| GET | `/api/v1/playback/subtitles/{id}/vtt` | 字幕转 WebVTT（ASS/SSA/SRT 输入） |
+| GET | `/api/v1/works/{slug}/playback` | 播放页数据：作品详情、剧集、视频源（云端模式含直连 `streamUrl`）与字幕轨 |
+| GET | `/api/v1/playback/videos/{id}/stream` | 视频流，本地模式支持 HTTP Range / 206，云端模式返回 302 跳转至对象存储 |
+| GET | `/api/v1/playback/subtitles/{id}/vtt` | 字幕转 WebVTT（ASS/SSA/SRT 输入，云端模式自动从对象存储读取） |
 | GET | `/api/v1/account/progress/{episodeId}` | 当前用户的观看进度（需认证） |
 | PUT | `/api/v1/account/progress/{episodeId}` | 保存当前用户的观看进度（需认证） |
 | GET | `/api/v1/reading/books` | 阅海目录，支持 `q` / `category` / `sort`；返回分类计数 |
@@ -514,7 +550,7 @@ npm run build
 ```
 
 - 后端测试使用 `io.zonky.test:embedded-postgres` 启动临时 PostgreSQL，不依赖 Docker 或本机数据库；首次运行会下载约几十 MB 的数据库二进制文件。
-- 已验证结果：后端 33 个测试全部通过（7 个内容测试 + 7 个账号测试 + 5 个图库测试 + 3 个图库管理测试 + 4 个播放测试 + 4 个阅读测试 + 3 个媒体资源管理测试）；前端 `vue-tsc` 与 Vite 构建通过。
+- 已验证结果：后端 45 个测试全部通过（7 个内容测试 + 8 个账号测试 + 5 个图库测试 + 3 个图库管理测试 + 4 个播放测试 + 4 个阅读测试 + 3 个媒体资源管理测试 + 3 个私人日记测试 + 8 个对象存储单测与集成测试）；前端 `vue-tsc` 与 Vite 构建通过。
 - 前端生产构建产物在 `frontend/dist`，后端可执行 JAR 在 `backend/target/lunar-sea-api.jar`。
 
 ### 手动冒烟
@@ -600,7 +636,7 @@ EPUB 的插画和卷首彩页会从 XHTML / SVG 的原始 DOM 顺序中提取，
 
 | 项目 | 命令 | 结果 |
 | --- | --- | --- |
-| 后端集成测试 | `mvn test`（嵌入式 PostgreSQL 14.25） | 33 / 33 通过（7 内容 + 7 账号 + 5 图库 + 3 图库管理 + 4 播放 + 4 阅读 + 3 媒体资源管理） |
+| 后端测试 | `.\mvnw.cmd test`（嵌入式 PostgreSQL 14.25） | 45 / 45 通过（7 内容 + 8 账号 + 5 图库 + 3 图库管理 + 4 播放 + 4 阅读 + 3 媒体资源管理 + 3 私人日记 + 8 对象存储单测与集成测试） |
 | 前端类型检查 + 构建 | `npm run build` | 通过 |
 | 浏览器端联调 | Chrome 无头浏览器，Vite → Spring Boot → PostgreSQL | 首页、搜索、筛选、分页、详情、相关推荐、404、移动端菜单通过 |
 | 图库联调 | `python scripts/import_local_gallery.py` + Chrome 无头浏览器（Vite → Spring Boot → PostgreSQL，真实 981 幅本地图库） | V12 迁移成功；5 个色彩展室 345 / 156 / 49 / 220 / 211 共 981 幅；桌面 1440×1000 首屏 48 幅、5 列无横向溢出、滚动自动追加到 96 幅；琥珀 156 幅、琥珀 + 方图 9 幅、`スズラン` 10 幅、`1709094406581.gif` 命中唯一动图；灯箱真实档案 / 调色板 / 方向键 / `Home` `End` / `Esc` 正常；390×844 两列无溢出；API 阻断时完整 mock 降级正常；无 console error 或失败请求 |
